@@ -1,0 +1,202 @@
+{
+ "palavra_chave": "pedido parado no INSS",
+ "titulo_seo": "Pedido parado no INSS: veja a nova lei dos 30 dias de 2026",
+ "titulo": "Pedido parado no INSS há mais de 30 dias? Veja o que a Lei 15.497/2026 muda e o que fazer",
+ "slug": "pedido-parado-no-inss",
+ "descricao": "pedido parado no INSS? Conheça a Lei 15.497/2026 que reduz para 30 dias o prazo para entrar na força-tarefa do PGB e saiba como agir.",
+ "categoria": "noticias-do-inss",
+ "capa": {
+  "fundo": 34,
+  "categoria": "NOVA LEI",
+  "linha1": "PEDIDO PARADO NO INSS?",
+  "linha2": "VEJA O QUE MUDA",
+  "frase": "Entenda a mudança na força-tarefa do INSS em 2026",
+  "destaque": "30",
+  "destaque2": "DIAS",
+  "rodape": "Lei 15.497/2026 altera regras do PGB",
+  "foto": "04_INSS/328_inss_atendimento_presencial_balcao_atendimento.jpg",
+  "destaque_v2": "30 DIAS",
+  "refazer": true
+ },
+ "resumo": [
+  "A Lei 15.497/2026 reduziu de 45 para 30 dias o prazo máximo para um pedido parado no INSS entrar na força-tarefa do PGB.",
+  "A regra abrange aposentadorias, pensões por morte, auxílios por incapacidade temporária e Benefício de Prestação Continuada (BPC/Loas).",
+  "O tempo médio nacional de análise caiu para 35 dias em 2026, com queda de 59% na fila geral e estoque de 1,282 milhão de processos.",
+  "Saiba como verificar a situação do seu processo pelo aplicativo Meu INSS e quais os passos para cobrar a decisão oficial."
+ ],
+ "secoes": [
+  {
+   "h2": "Seu pedido parado no INSS já passou de 30 dias? Veja o que muda agora",
+   "html": "<p>Imagina a cena, gente: o seu José trabalhou a vida inteira no batente, juntou todas as carteiras de trabalho, pegou os carnês amarelados pelo tempo e finalmente deu entrada no pedido de aposentadoria. Ele volta para casa esperançoso, abre o aplicativo no celular três vezes por dia e nada. Os dias vão se transformando em semanas, as contas não esperam e a angústia de ver o requerimento travado no sistema tira o sono de toda a família. Se você está vivendo esse sufoco ou conhece alguém nessa situação, presta atenção nisso aqui porque hoje temos uma novidade legislativa oficial muito importante para compartilhar.</p><p>Foi promulgada no Diário Oficial da União a Lei 15.497/2026, resultante da conversão da Medida Provisória 1.369/2026. Essa nova legislação alterou diretamente a Lei 15.201/2025 para encurtar o tempo de espera de quem está com um <strong>pedido parado no INSS</strong>. A principal mudança prática é bem direta: o prazo máximo para que um requerimento sem resposta seja obrigatoriamente enviado para a força-tarefa especial do Programa de Gerenciamento de Benefícios (PGB) caiu de 45 para 30 dias.</p>[[INFOGRAFICO]]<p>Isso significa que o Governo Federal e a Previdência Social foram forçados por lei a encurtar a margem de tolerância com a demora administrativa. Se você tem um <strong>pedido parado no INSS</strong> há semanas, precisa entender como essa regra funciona no detalhe para saber exatamente quais são os seus direitos e como exigir que a análise do seu benefício saia do papel sem enrolação. Nada de baixar a cabeça: aqui o nosso tom é de luta, de informação clara e de buscar o que é seu por direito!</p>",
+   "fundo": null,
+   "card": null,
+   "card_itens": null,
+   "menu": "Passou de 30 dias?",
+   "infografico": {
+    "tipo": "ampulheta",
+    "chamada": "Teste do seu prazo",
+    "titulo": "Seu pedido já passou dos 30 dias?",
+    "pergunta": "Há quantos dias você fez o pedido no INSS?",
+    "prazo": 30,
+    "maximo": 120,
+    "padrao": 20,
+    "faixas": [
+     {
+      "ate": 30,
+      "cor": "verde",
+      "titulo": "Ainda dentro dos 30 dias",
+      "texto": "Acompanhe pelo Meu INSS e responda logo qualquer exigência que aparecer."
+     },
+     {
+      "ate": 45,
+      "cor": "amarelo",
+      "titulo": "Passou de 30 dias",
+      "texto": "Pela Lei 15.497/2026, o pedido já deve ir para a força-tarefa do PGB. Antes, isso só acontecia depois de 45 dias. Registre na Ouvidoria e guarde o protocolo."
+     },
+     {
+      "ate": 99999,
+      "cor": "vermelho",
+      "titulo": "Demora longa",
+      "texto": "Reclame na Ouvidoria (135 ou Meu INSS). Se continuar parado, o caminho é a Justiça, com mandado de segurança. Veja as saídas mais abaixo."
+     }
+    ],
+    "rodape": "Lei 15.497/2026 (prazo para entrar na força-tarefa do PGB caiu de 45 para 30 dias). Orientação educativa: o seu caso pode ter regras próprias.",
+    "fonte_url": "https://planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15497.htm",
+    "fonte_nome": "Ler a Lei 15.497/2026",
+    "manchete": "PRAZO AGORA: 30 DIAS. ANTES ERAM 45.",
+    "subtitulo": "Passou disso, o pedido tem que ir para a força-tarefa do INSS."
+   }
+  },
+  {
+   "h2": "O que é a Lei 15.497/2026 e o que muda para o pedido parado no INSS?",
+   "html": "<p>Gente, para entender o impacto dessa mudança, a gente precisa voltar um pouquinho no tempo. O Programa de Gerenciamento de Benefícios, conhecido pela sigla PGB, foi criado originalmente pela Lei 15.201/2025 para organizar mutirões, pagar bônus de produtividade aos servidores e colocar equipes dedicadas a analisar processos acumulados. O problema é que, no texto antigo, o processo só podia entrar nessa esteira prioritária de trabalho se ficasse mais de 45 dias mofando no sistema.</p><p>Com a promulgação da nova Lei 15.497/2026 pelo Congresso Nacional, o prazo foi reduzido para 30 dias. A norma estabelece com clareza que passam a integrar obrigatoriamente a força-tarefa do PGB todos os processos e serviços administrativos cujo prazo de análise tenha superado 30 dias corridos ou que estejam com o prazo fixado pela Justiça expirado. Isso foi feito justamente para evitar que o seu pedido parado no INSS continue esquecido na gaveta por longos meses.</p><p>Essa medida tem como foco acelerar o reconhecimento inicial de direitos, mas não para por aí. Ela também abrange as reavaliações médicas e as revisões periódicas de benefícios previdenciários e assistenciais. A intenção declarada do Legislativo é fazer com que a máquina pública funcione com mais agilidade, impedindo que o segurado fique sem resposta sobre seu sustento diário.</p><div class=\"ai-dica\"><strong>Dica da Ana:</strong> Guarde sempre o comprovante de requerimento onde consta a Data de Entrada do Requerimento (DER). É a partir da DER que você faz a contagem dos 30 dias corridos para saber se o seu processo já tem o direito legal de ser puxado pela força-tarefa do PGB.</div><div class=\"ai-radar\"><div class=\"tit\"><span>Radar Legislativo</span> Tramitação e Vigência da Nova Lei da Fila do INSS</div><ol><li><b>Primeiro Semestre/2026: Edição da MP 1.369/2026</b><small>Governo Federal publica a Medida Provisória reduzindo o prazo do PGB de 45 para 30 dias.</small></li><li><b>03/09/2026: Aprovação no Senado</b><small>Congresso Nacional aprova a matéria com parecer favorável da relatora, senadora Zenaide Maia.</small></li><li class=\"agora\"><b>04/09/2026: Promulgação da Lei 15.497/2026</b><small>Lei entra em vigor imediatamente após publicação oficial assinada pelo presidente do Congresso.</small></li></ol><p class=\"fonte\">Fonte oficial: <a href=\"https://planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15497.htm\" target=\"_blank\" rel=\"noopener\">Palácio do Planalto</a>. Atualizado em 07/12/2026.</p></div>",
+   "fundo": null,
+   "card": null,
+   "card_itens": null,
+   "menu": "A Lei 15.497"
+  },
+  {
+   "h2": "Quais benefícios têm prioridade quando ficam com o pedido parado no INSS?",
+   "html": "<p>Muitos inscritos do canal nos perguntam no WhatsApp: \"Ana Paula, o meu benefício foi incluído nessa lei ou isso é só para aposentadoria?\". Presta atenção nisso aqui: a abrangência do texto aprovado é ampla e socorre a grande maioria dos brasileiros quando o assunto é o pedido parado no INSS por mais de 30 dias.</p><p>A lei determina que a força-tarefa deve priorizar tanto as solicitações de concessão inicial quanto os processos de reavaliação de manutenção. Isso abarca desde quem solicitou uma <a href=\"https://aloinss.com/pensao-por-morte-veja-como-funciona-beneficio-no-inss/\">pensão por morte</a> após a perda de um familiar mantenedor até o trabalhador que está sem receber salário porque aguarda o resultado do auxílio por incapacidade temporária.</p><table class=\"ai-tabela\"><thead><tr><th>Categoria do Benefício</th><th>Tipos de Pedidos Abrangidos</th><th>Como a Lei dos 30 Dias Atua</th></tr></thead><tbody><tr><td>Aposentadorias</td><td>Por idade, por tempo de contribuição e especial</td><td>Puxa o requerimento para a força-tarefa após 30 dias sem análise inicial</td></tr><tr><td>Auxílios por Incapacidade</td><td>Temporária (antigo auxílio-doença) e permanente</td><td>Acelera a análise documental do Atestmed e fila de perícias presenciais</td></tr><tr><td>Pensões Previstas em Lei</td><td>Pensão por morte previdenciária e acidentária</td><td>Prioriza a verificação de dependência econômica e união estável</td></tr><tr><td>Benefícios Assistenciais</td><td>BPC/Loas para Idosos e Pessoas com Deficiência</td><td>Envia para mutirões de análise social e médica integrada</td></tr></tbody></table><p>Vale destacar que, se o seu <strong>pedido parado no INSS</strong> for de aposentadoria especial, que costuma exigir a conferência detalhada do Perfil Profissiográfico Previdenciário (PPP) e laudos de insalubridade, a regra dos 30 dias também se aplica. Para entender melhor as exigências desse tipo de benefício, veja nossa matéria completa sobre as regras da <a href=\"https://aloinss.com/aposentadoria-especial/\">aposentadoria especial no INSS</a>.</p>",
+   "fundo": null,
+   "card": null,
+   "card_itens": null,
+   "menu": "Quem tem prioridade"
+  },
+  {
+   "h2": "Como estão os prazos reais e a fila da Previdência em 2026?",
+   "html": "<p>Gente, o Alô INSS trabalha com fatos e dados oficiais. Não adiantaria nada a lei fixar prazos no papel se a realidade das agências continuasse um caos total. Essa mudança traz um alívio real para quem estava angustiado com o pedido parado no INSS sem previsão de resposta. Por isso, trouxemos os números atualizados divulgados pela Diretoria de Benefícios do INSS e pela Secretaria de Perícia Médica Federal em reunião do Conselho Nacional de Previdência Social (CNPS).</p><p>Os dados mostram que a fila total de requerimentos pendentes caiu de 3,073 milhões em janeiro para 1,282 milhão de processos em agosto de 2026, o que representa uma queda de 59%. O avanço mais significativo ocorreu justamente nos processos que estavam travados há mais de 45 dias: essa parcela despencou de 1,882 milhão para 261 mil requerimentos, apresentando uma redução impressionante de 86%.</p><p>Além disso, o ritmo de concessões mensais atingiu uma média de 730 mil benefícios aprovados por mês entre janeiro e julho de 2026 — um volume 67% maior do que a média de 438 mil mensais registrada no mesmo período de 2022. Trata-se de um avanço considerável se comparado aos anos anteriores, como mostramos quando o <a href=\"https://aloinss.com/periodo-de-aprovacao-inss-diminui-para-57-dias/\">período de aprovação do INSS diminuiu para 57 dias</a> no passado.</p><div class=\"ai-painel\" role=\"img\" aria-label=\"Indicadores Oficiais da Fila e Prazos Médios da Previdência em 2026\"><div class=\"tp\"><b>Painel Alô INSS: <span>Indicadores Oficiais da Fila e Prazos Médios da Previdência em 2026</span></b><small>Fontes: Ministério da Previdência Social / INSS (Dados Oficiais de Agosto/2026)</small></div><div class=\"ai-kpis\"><div class=\"ai-kpi am\"><small>Estoque Total na Fila</small><b>1,282 milhão</b></div><div class=\"ai-kpi\"><small>Queda da Fila Geral</small><b>59%</b></div><div class=\"ai-kpi\"><small>Tempo Médio Nacional</small><b>35 dias</b></div><div class=\"ai-kpi\"><small>Fila de Perícias Médicas</small><b>196.615</b></div></div><div class=\"ai-hbar\"><h4>Tempo Médio de Decisão por Categoria de Benefício (em dias)</h4><div class=\"l\">Salário-maternidade<i style=\"width:17%\"></i><em>11 dias</em></div><div class=\"l\">Auxílio por Incapacidade<i style=\"width:46%\"></i><em>30 dias</em></div><div class=\"l\">Aposentadorias em geral<i style=\"width:51%\"></i><em>33 dias</em></div><div class=\"l\">Benefícios Assistenciais (BPC)<i style=\"width:100%\"></i><em>65 dias</em></div><div class=\"f\">Fonte: Dados da Agência Brasil / INSS (Agosto/2026)</div></div></div>",
+   "fundo": null,
+   "card": null,
+   "card_itens": null,
+   "menu": "Prazos e fila"
+  },
+  {
+   "h2": "Diferenças regionais: por que o prazo muda de um estado para o outro?",
+   "html": "<p>Apesar da média nacional indicar um tempo médio de decisão de 35 dias, a realidade que o segurado enfrenta varia bastante dependendo da região onde ele mora. Gente, o Brasil é um país continental e a distribuição de peritos médicos e servidores do INSS não é uniforme no território nacional.</p><p>Os dados oficiais revelam divergências acentuadas nos tempos de espera por exames e agendamentos. Por exemplo, em Mato Grosso do Sul, a média de espera por atendimento pericial caiu para incríveis 6 dias. Já em estados como São Paulo, Maranhão, Mato Grosso, Paraíba e Rio de Janeiro, a média nacional para a perícia está cravada em 15 dias.</p><p>Por outro lado, o Distrito Federal apresenta o maior tempo médio de espera entre as unidades federativas citadas nas estatísticas oficiais, alcançando 38 dias. Portanto, se o seu <strong>pedido parado no INSS</strong> está no Distrito Federal ou em regiões com escassez de peritos, o tempo total até o despacho final pode superar ligeiramente a média de 35 dias verificada nas grandes capitais do Sudeste e Sul.</p>",
+   "fundo": null,
+   "card": null,
+   "card_itens": null,
+   "menu": "Diferenças por estado"
+  },
+  {
+   "h2": "Em qual situação você se encontra hoje e o que fazer agora?",
+   "html": "<p>Cada segurado vive uma jornada única no sistema previdenciário para resolver a situação de quem tem um pedido parado no INSS. Para ajudar você a tomar a atitude certa sem perder tempo nem dinheiro, organizamos nosso verificador prático. Identifique em qual quadro o seu requerimento se encaixa e confira a orientação correta.</p><div class=\"ai-verif\"><div class=\"topo\">Alô INSS orienta: <span>Verificador de Situação do Requerimento no INSS</span></div><div class=\"corpo\"><select id=\"aiV5\" aria-label=\"Escolha a sua situação\"><option value=\"\">Qual é a situação atual do seu requerimento no Meu INSS?</option><option value=\"0\">Pedido protocolado há menos de 30 dias</option><option value=\"1\">Pedido parado no INSS há mais de 30 dias sem exigência</option><option value=\"2\">Aguardando agendamento de perícia médica ou avaliação social</option><option value=\"3\">Pedido de revisão parado no INSS há meses</option></select><div class=\"res\" id=\"aiVR5\" aria-live=\"polite\">Escolha uma opção para ver a resposta.</div><p class=\"obs\">Orientação educativa com base na reportagem. Não substitui a análise do seu caso no INSS, na Defensoria ou com um advogado.</p></div></div><script>(function(){var s=document.getElementById('aiV5'),r=document.getElementById('aiVR5');if(!s)return;var D=[[\"sim\", \"Dentro do Prazo Legal Normal\", \"Seu processo está na fase regular de instrução. Acompanhe semanalmente pelo Meu INSS para checar se o servidor não emitiu nenhuma exigência de documento adicional.\"], [\"talvez\", \"Elegível para a Força-Tarefa (PGB)\", \"Pela Lei 15.497/2026, seu processo deve ser puxado para a força-tarefa do PGB. Registre uma manifestação na Ouvidoria (Fala.BR) solicitando prioridade no cumprimento da nova lei.\"], [\"talvez\", \"Fila de Exames Biopsicossociais\", \"A média nacional para perícia é de 17 dias. Se a sua data estiver muito distante, ligue para a Central 135 e consulte a possibilidade de antecipação ou mutirão na sua cidade.\"], [\"nao\", \"Alerta sobre Prazo Decadencial de 10 Anos\", \"Lembre-se de que o prazo de decadência para pedir revisão de benefício é de 10 anos. Fique atento à tese do STJ; confira os detalhes na nossa matéria sobre o <a href=\\\"https://aloinss.com/prazo-de-revisao-do-inss-stj/\\\">prazo de revisão do INSS no STJ<\\/a>.\"]];s.onchange=function(){var x=D[s.value];if(!x){r.className='res';r.innerHTML='Escolha uma opção para ver a resposta.';return}r.className='res '+x[0];r.innerHTML='<b>'+x[1]+'</b>'+x[2]}})();</script>",
+   "fundo": null,
+   "card": null,
+   "card_itens": null,
+   "menu": "Em qual situação você está"
+  },
+  {
+   "h2": "Como consultar o pedido parado no INSS sem cair em golpes?",
+   "html": "<p>Gente, infelizmente a ansiedade de quem está com um <strong>pedido parado no INSS</strong> atrai malandros de toda espécie. É impressionante a quantidade de mensagens falsas que circulam no WhatsApp e pelas redes sociais prometendo 'liberar sua aposentadoria em 24 horas' mediante o pagamento de taxas Pix ou adiantamentos em dinheiro.</p><p>Presta atenção nisso aqui, gente! <div class=\"ai-alerta\"><strong>Atenção, isso é golpe!</strong> O INSS não cobra nenhuma taxa para analisar, destravar ou antecipar requerimentos na fila do PGB. Os servidores públicos não entram em contato pedindo senhas, foto do cartão magnético ou transferência financeira. Toda e qualquer consulta deve ser feita gratuitamente pelos meios oficiais do governo.</div></p><p>Para acompanhar o andamento real do seu requerimento com total segurança e sem gastar um tostão, siga o passo a passo simplificado que preparamos para você logo abaixo.</p>",
+   "fundo": 14,
+   "card": "CONSULTE COM SEGURANÇA",
+   "card_itens": [
+    "SÓ NO MEU INSS"
+   ],
+   "menu": "Consultar sem cair em golpe",
+   "foto": "04_INSS/342_inss_fila_segurados_agencia_espera_banco_agencia.jpg"
+  },
+  {
+   "h2": "Quais as saídas legais se o seu pedido parado no INSS continuar sem resposta?",
+   "html": "<p>Você seguiu todas as regras, esperou passar os 30 dias da nova legislação e, mesmo assim, o requerimento não sai do lugar? Não precisa desanimar nem achar que a batalha está perdida. Quando o poder público descumpre os prazos legais de atendimento ao cidadão, a legislação brasileira oferece ferramentas de cobrança que você pode e deve utilizar.</p><p>Se você nota o seu <strong>pedido parado no INSS</strong> sem nenhuma movimentação após um mês, o primeiro passo administrativo é acionar os canais de controle interno. A Ouvidoria do INSS é obrigada a registrar o atraso e notificar a gerência-executiva da sua região para que o servidor responsável preste esclarecimentos sobre a demora.</p><p>Se a via administrativa não resolver, o segurado pode recorrer ao Judiciário por meio de uma ação específica contra a omissão do instituto. O Mandado de Segurança é uma medida judicial rápida que busca fazer o juiz federal emitir uma ordem direta ao gerente do INSS para que analise o pedido no prazo fixado em sentença, sob pena de multa diária.</p>",
+   "fundo": 13,
+   "card": "COBRE SEU DIREITO",
+   "card_itens": [
+    "OUVIDORIA E CENTRAL 135"
+   ],
+   "menu": "Se continuar parado",
+   "foto": "04_INSS/316_inss_agencia_previdencia_social_entrada_unidade.jpg"
+  },
+  {
+   "h2": "Análise Alô INSS: a lei reduziu o prazo, mas cadê a agilidade no BPC?",
+   "html": "<p>Chegou o momento da nossa tradicional 'Análise Alô INSS', onde a gente coloca o dedo na ferida e analisa o elefante na sala que os comunicados oficiais preferem ignorar. A aprovação da Lei 15.497/2026 e a redução do prazo de 45 para 30 dias para inclusão no PGB é uma vitória incontestável da sociedade. Ver a fila geral cair de 3,073 milhões para 1,282 milhão de requerimentos mostra que o esforço de gestão trouxe resultados concretos.</p><p>Porém, quando olhamos os microdados por tipo de benefício, a contradição salta aos olhos. Enquanto o salário-maternidade sai em 11 dias, o pedido parado no INSS de BPC/Loas ostenta média de 65 dias — mais do que o dobro da meta fixada na nova legislação!</p><p>Essa disparidade ocorre porque o BPC/Loas voltado a idosos e pessoas com deficiência de baixa renda exige duas etapas periciais: a perícia médica e a avaliação social (análise biopsicossocial). Reduzir o prazo no papel para 30 dias no PGB é um passo importante, mas de nada adiantará se o governo não contratar assistentes sociais e peritos médicos em quantidade suficiente para as agências do interior. O Alô INSS celebra o avanço legal, mas continuará firme cobrando que os idosos e deficientes carentes tenham a mesma prioridade e rapidez garantidas aos demais segurados!</p><p>O que você achou dessa nova regra dos 30 dias? Já está com seu processo parado há quanto tempo? Deixe seu comentário aqui embaixo com a sua cidade e venha fazer parte da nossa comunidade no canal oficial do WhatsApp para receber avisos em primeira mão!</p><p>Ana Paula, do Alô INSS</p>",
+   "fundo": 18,
+   "card": "E O BPC?",
+   "card_itens": [
+    "AINDA ESPERA MAIS"
+   ],
+   "menu": "Análise Alô INSS",
+   "foto": "05_IDOSOS_BENEFICIOS/409_beneficiarios_bpc_loas_idoso_baixa_renda.jpg"
+  }
+ ],
+ "faq": [
+  {
+   "p": "O que muda com a Lei 15.497/2026 para quem tem o pedido parado no INSS?",
+   "r": "A nova lei reduz de 45 para 30 dias o prazo sem resposta para que um requerimento seja incluído obrigatoriamente na força-tarefa especial do Programa de Gerenciamento de Benefícios (PGB)."
+  },
+  {
+   "p": "A nova lei garante a aprovação imediata de qualquer benefício?",
+   "r": "Não. A lei obriga o INSS a priorizar a análise técnica do processo na força-tarefa, mas a aprovação final depende do preenchimento de todos os requisitos legais exigidos pela Previdência."
+  },
+  {
+   "p": "Quais tipos de pedidos entram na regra dos 30 dias da força-tarefa?",
+   "r": "A regra abrange pedidos iniciais, reavaliações médicas e revisões de aposentadorias, pensões por morte, auxílios por incapacidade temporária e BPC/Loas."
+  },
+  {
+   "p": "Como agir diante de um pedido parado no INSS há mais de 30 dias?",
+   "r": "Você deve consultar o status pelo aplicativo Meu INSS. Se não houver pendências de documentos, registre uma reclamação na Ouvidoria pelo Fala.BR ou ligue na Central 135 cobrando a inclusão no PGB."
+  },
+  {
+   "p": "Qual é o tempo médio que o INSS está levando para analisar um pedido em 2026?",
+   "r": "O tempo médio nacional de decisão é de 35 dias, variando de 11 dias (salário-maternidade), 30 dias (incapacidade) e 33 dias (aposentadorias) até 65 dias (benefícios assistenciais BPC)."
+  }
+ ],
+ "relacionadas": [
+  {
+   "t": "Prazo de revisão do INSS (STJ Tema 1.370)",
+   "u": "https://aloinss.com/prazo-de-revisao-do-inss-stj/"
+  },
+  {
+   "t": "Pensão por morte: Veja como funciona benefício no INSS",
+   "u": "https://aloinss.com/pensao-por-morte-veja-como-funciona-beneficio-no-inss/"
+  },
+  {
+   "t": "Aposentadoria especial no INSS: 7 pontos que você precisa saber",
+   "u": "https://aloinss.com/aposentadoria-especial/"
+  },
+  {
+   "t": "INSS agora aprova benefícios em 57 dias, o menor prazo em 3 anos",
+   "u": "https://aloinss.com/periodo-de-aprovacao-inss-diminui-para-57-dias/"
+  }
+ ],
+ "fontes": [
+  {
+   "nome": "Presidência da República - Lei Nº 15.497, de 4 de Setembro de 2026",
+   "url": "https://planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15497.htm"
+  },
+  {
+   "nome": "Agência Brasil - Fila de espera do INSS cai para 1,2 milhão de requerimentos",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-08/fila-de-espera-do-inss-cai-para-12-milhao-de-requerimentos"
+  },
+  {
+   "nome": "Meutudo Blog - Nova lei busca diminuir a fila do INSS com ampliação do PGB",
+   "url": "https://meutudo.com.br/blog/noticias/2026/09/09/nova-lei-busca-diminuir-a-fila-do-inss-com-ampliacao-do-pgb-e-forca-tarefa-para-processos/"
+  }
+ ],
+ "post_id": 1707,
+ "reaproveitar_imagens": true,
+ "autoria": "Por <strong>Ana Paula, do Alô INSS</strong> · 07/12/2026 · fontes oficiais no fim da matéria",
+ "cta": "<style>.ai-share{background:#151515;border-radius:22px;padding:22px;margin:30px 0 14px;color:#fff;display:grid;grid-template-columns:1fr;gap:14px}.ai-share .t b{display:block;font-size:22px;line-height:1.2}.ai-share .t b span{color:#FFD60A}.ai-share .t small,.ai-zoom .ai-share .t small{display:block;color:#bbb;font-size:15px!important;margin-top:4px}.ai-share .bt{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.ai-share .bt a,.ai-share .bt button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;border:0;font:inherit;font-weight:800;font-size:16px;color:#fff!important;text-decoration:none!important;cursor:pointer;transition:transform .15s,filter .15s}.ai-share .bt a:hover,.ai-share .bt button:hover{transform:translateY(-2px);filter:brightness(1.08)}.ai-share svg{width:22px;height:22px;flex:none}.ai-share .z{background:#25D366}.ai-share .f{background:#1877F2}.ai-share .g{background:#229ED9}.ai-share .c{background:#2b2b2b;outline:2px solid #444}.ai-vip{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;background:linear-gradient(135deg,#FFD60A,#FFC400);border-radius:22px;padding:20px 22px;margin:0 0 14px;color:#151515}.ai-vip .ic{width:56px;height:56px;border-radius:50%;background:#151515;color:#FFD60A;display:grid;place-items:center}.ai-vip .ic svg{width:30px;height:30px}.ai-vip b{display:block;font-size:20px;line-height:1.2}.ai-vip small,.ai-zoom .ai-vip small{display:block;font-size:15px!important;margin-top:3px}.ai-vip a{display:inline-flex;align-items:center;gap:8px;background:#151515;color:#fff!important;text-decoration:none!important;font-weight:800;padding:14px 20px;border-radius:14px;white-space:nowrap}.ai-vip a svg{width:20px;height:20px}.ai-vip.din{background:#fff;border:3px solid #151515}.ai-vip.din .ic{background:#1A9E45;color:#fff}@media(max-width:700px){.ai-share .bt{grid-template-columns:1fr 1fr}.ai-vip{grid-template-columns:auto 1fr}.ai-vip a{grid-column:1/-1;justify-content:center}}</style><div class=\"ai-share\"><div class=\"t\"><b>Ajude quem precisa <span>saber disso</span></b><small>Mande para seus pais, amigos e os grupos da família. Leva 2 segundos.</small></div><div class=\"bt\"><a class=\"z\" href=\"https://wa.me/?text=Pedido%20parado%20no%20INSS%20h%C3%A1%20mais%20de%2030%20dias%3F%20Veja%20o%20que%20a%20Lei%2015.497%2F2026%20muda%20e%20o%20que%20fazer%20%E2%80%94%20veja%20aqui%3A%20https%3A%2F%2Faloinss.com%2Fpedido-parado-no-inss%2F\" target=\"_blank\" rel=\"noopener\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.4z\"/></svg>WhatsApp</a><a class=\"f\" href=\"https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faloinss.com%2Fpedido-parado-no-inss%2F\" target=\"_blank\" rel=\"noopener\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M14 8V6.5c0-.7.5-1 1-1h2V2h-3c-3 0-4 2-4 4.5V8H8v3.5h2V22h4V11.5h2.7L17 8z\"/></svg>Facebook</a><a class=\"g\" href=\"https://t.me/share/url?url=https%3A%2F%2Faloinss.com%2Fpedido-parado-no-inss%2F&amp;text=Pedido%20parado%20no%20INSS%20h%C3%A1%20mais%20de%2030%20dias%3F%20Veja%20o%20que%20a%20Lei%2015.497%2F2026%20muda%20e%20o%20que%20fazer\" target=\"_blank\" rel=\"noopener\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M21.5 3.5 2.8 10.7c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.2-.5-1.8-1.3-1.4zM9.7 14.6l-.4 3.7-1.4-4.6 9.9-6.2-8.1 7.1z\"/></svg>Telegram</a><button type=\"button\" class=\"c\" onclick=\"var b=this;navigator.clipboard.writeText('https://aloinss.com/pedido-parado-no-inss/').then(function(){b.lastChild.textContent=' Copiado!'})\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" d=\"M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1\"/></svg><span> Copiar</span></button></div></div><div class=\"ai-vip\"><div class=\"ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 22a2.5 2.5 0 0 0 2.4-2h-4.8a2.5 2.5 0 0 0 2.4 2zm7-6V11a7 7 0 0 0-5.5-6.8V3.5a1.5 1.5 0 0 0-3 0v.7A7 7 0 0 0 5 11v5l-2 2v1h18v-1z\"/></svg></div><div><b>Grupo VIP do Alô INSS no WhatsApp</b><small>Avisos de pagamento, golpes e novidades antes de todo mundo. É de graça.</small></div><a href=\"https://chat.whatsapp.com/KyLVCFpPD1FCcV2xuuFeAF\" target=\"_blank\" rel=\"noopener\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.4z\"/></svg>Entrar no grupo</a></div>"
+}

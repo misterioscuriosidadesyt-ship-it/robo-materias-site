@@ -1,0 +1,29 @@
+{
+ "aloinss": {
+  "ativo": true,
+  "site": "https://aloinss.com",
+  "wp": "https://aloinss.com/wp-json",
+  "segredo_usuario": "WP_ALOINSS_USUARIO",
+  "segredo_senha": "WP_ALOINSS_SENHA",
+  "categoria_padrao": "noticias-do-inss",
+  "voz": "Voz da Ana Paula, do Alô INSS (1ª pessoa, conversa). Abra com uma pessoa ou uma cena concreta (ex.: 'Imagina o seu José…'), use 'gente', 'você', 'presta atenção nisso aqui', frases curtas e perguntas que o aposentado faria. Deixe claro o lado do aposentado, mas separe fato de opinião. Sempre mostre o que ainda dá para fazer (tom de luta, nunca 'acabou, perdeu'). Termine com uma pergunta para o leitor comentar e o convite para o grupo do WhatsApp. Última linha: 'Ana Paula, do Alô INSS'.",
+  "autoria": "Por <strong>Ana Paula, do Alô INSS</strong> · {data} · fontes oficiais no fim da matéria",
+  "whatsapp_grupo": "https://chat.whatsapp.com/KyLVCFpPD1FCcV2xuuFeAF",
+  "youtube": "https://www.youtube.com/channel/UCuxSbv0uZ5VnLcARdrjW_wg",
+  "simulacao": "https://manualdoidoso.com.br/simule-agora/"
+ },
+ "manualdoidoso": {
+  "ativo": false,
+  "_obs": "Falta confirmar usuário e senha de aplicativo do manualdoidoso.com.br no GitHub (existe WP_MANUAL_SENHA; falta o usuário). Até lá a máquina não publica neste canal.",
+  "site": "https://manualdoidoso.com.br",
+  "wp": "https://manualdoidoso.com.br/wp-json",
+  "segredo_usuario": "WP_MANUAL_USUARIO",
+  "segredo_senha": "WP_MANUAL_SENHA",
+  "categoria_padrao": "",
+  "voz": "Voz do Manual do Idoso: acolhedora e didática, como um neto paciente explicando. 2ª pessoa ('você'), sem falar como a Ana. Passo a passo bem claro, exemplos do dia a dia, nada de juridiquês. Última linha: 'Equipe Manual do Idoso'.",
+  "autoria": "Por <strong>Equipe Manual do Idoso</strong> · {data}",
+  "whatsapp_grupo": "https://chat.whatsapp.com/KyLVCFpPD1FCcV2xuuFeAF",
+  "youtube": "https://www.youtube.com/@alobpcloas5602",
+  "simulacao": "https://manualdoidoso.com.br/simule-agora/"
+ }
+}

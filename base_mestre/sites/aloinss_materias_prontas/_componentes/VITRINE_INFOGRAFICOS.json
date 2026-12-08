@@ -1,0 +1,317 @@
+[
+ {
+  "tipo": "bolhas",
+  "chamada": "Onde está o dinheiro",
+  "titulo": "Quanto custa o aumento do mínimo para aposentados e BPC × quanto custa o Judiciário",
+  "itens": [
+   {
+    "num": 164.6,
+    "valor": "R$ 164,6 bi",
+    "rotulo": "Gasto do Judiciário em 1 ano (2025)",
+    "cor": "vermelho"
+   },
+   {
+    "num": 54.6,
+    "valor": "R$ 54,6 bi",
+    "rotulo": "Aumento do mínimo em 2027 para aposentados e BPC",
+    "cor": "dourado"
+   },
+   {
+    "num": 9.8,
+    "valor": "R$ 9,8 bi",
+    "rotulo": "Só os penduricalhos do Judiciário",
+    "cor": "laranja"
+   }
+  ],
+  "manchete": "O JUDICIÁRIO CUSTA 3 VEZES O AUMENTO DOS APOSENTADOS.",
+  "subtitulo": "E os penduricalhos sozinhos quase pagam o aumento inteiro do BPC (R$ 10,4 bi).",
+  "rodape": "CNJ, Justiça em Números (gastos de 2025); InfoMoney (impacto do mínimo de R$ 1.741 em 2027, em 12 meses). O tamanho de cada bola é proporcional ao valor."
+ },
+ {
+  "tipo": "iceberg",
+  "chamada": "Caso Banco Master",
+  "titulo": "A manchete é só a ponta",
+  "ponta": "\"Fulano é investigado\"",
+  "fundo": [
+   {
+    "tag": "na mira da PF",
+    "texto": "Políticos de partidos diferentes (PP, PL e PT) nas linhas de apuração"
+   },
+   {
+    "tag": "suspeitos",
+    "texto": "Servidores do Banco Central, o órgão que devia fiscalizar"
+   },
+   {
+    "tag": "indiciados",
+    "texto": "15 pessoas ligadas ao BRB, banco público do DF"
+   },
+   {
+    "tag": "citados",
+    "texto": "4 ministros do STF em mensagens; relatórios foram à PGR"
+   },
+   {
+    "tag": "buscas",
+    "texto": "Dinheiro de aposentados do RJ (Rioprevidência) em ativos ligados ao banco"
+   }
+  ],
+  "legenda": "Citado não é culpado: a PGR ainda decide se abre investigação.",
+  "manchete": "NÃO É UM NOME. É UM ICEBERG.",
+  "subtitulo": "Banco Central, banco público, políticos de vários lados e o STF no mesmo caso.",
+  "rodape": "Gazeta do Povo (30/11/2026, relatório da PF); O Tempo (23/11/2026, relatórios à PGR). Estar citado não significa ter cometido crime."
+ },
+ {
+  "tipo": "setas",
+  "chamada": "Inflação de verdade",
+  "titulo": "A inflação oficial × o que você paga na feira",
+  "itens": [
+   {
+    "num": 4.63,
+    "valor": "4,63%",
+    "rotulo": "Inflação oficial (12 meses)",
+    "cor": "verde"
+   },
+   {
+    "num": 10.43,
+    "valor": "10,43%",
+    "rotulo": "Arroz, feijão e grãos",
+    "cor": "laranja"
+   },
+   {
+    "num": 16.34,
+    "valor": "16,34%",
+    "rotulo": "Legumes, frutas e ovos",
+    "cor": "vermelho"
+   }
+  ],
+  "manchete": "A INFLAÇÃO FOI 4,6%. A FEIRA SUBIU 16%.",
+  "subtitulo": "Quem gasta quase tudo com comida sente uma inflação muito maior que a oficial.",
+  "rodape": "IBGE/IPCA acumulado até outubro de 2026, Informativo do Ministério da Fazenda."
+ },
+ {
+  "tipo": "carrinhos",
+  "chamada": "Poder de compra",
+  "titulo": "Quantas cestas básicas o salário mínimo compra (São Paulo)",
+  "linhas": [
+   {
+    "ano": "2012",
+    "nota": "o melhor da série",
+    "qtd": 2.28,
+    "valor": "2,28",
+    "cor": "verde"
+   },
+   {
+    "ano": "2010–2019",
+    "nota": "média",
+    "qtd": 2.07,
+    "valor": "2,07",
+    "cor": "verde"
+   },
+   {
+    "ano": "2022",
+    "qtd": 1.62,
+    "valor": "1,62",
+    "cor": "vermelho"
+   },
+   {
+    "ano": "2026",
+    "nota": "hoje",
+    "qtd": 1.8,
+    "valor": "1,8",
+    "cor": "dourado",
+    "agora": true
+   }
+  ],
+  "manchete": "O MÍNIMO SUBIU, MAS AINDA ENCHE MENOS CARRINHOS QUE EM 2012.",
+  "subtitulo": "Aumento só vale se for maior que o preço da comida.",
+  "rodape": "Dieese (cesta de São Paulo, R$ 900,59 em ago/2026) e cálculo da 4intelligence. Cada carrinho é 1 cesta."
+ },
+ {
+  "tipo": "reservatorio",
+  "chamada": "Água em São Paulo",
+  "titulo": "Cantareira cheia, conta mais cara",
+  "itens": [
+   {
+    "rotulo": "Dezembro de 2025",
+    "nivel": 19.7,
+    "cor": "laranja",
+    "conta": "+6,11%",
+    "conta_nota": "em janeiro de 2026"
+   },
+   {
+    "rotulo": "Dezembro de 2026",
+    "nivel": 61.6,
+    "cor": "azul",
+    "conta": "+6,2%",
+    "conta_nota": "em janeiro de 2027"
+   }
+  ],
+  "manchete": "A REPRESA TRIPLICOU. A CONTA SUBIU DE NOVO.",
+  "subtitulo": "O reajuste de 2027 vem acima da inflação: 4,63% + 1,5% de ganho real para a Sabesp.",
+  "rodape": "Nível do Cantareira (Metrópoles; Giro SA, 01/12/2026); reajustes da Sabesp autorizados pela Arsesp (SBT News; Correio da Manhã, 01/12/2026)."
+ },
+ {
+  "tipo": "pessoas",
+  "chamada": "Renda do trabalho",
+  "titulo": "De cada 10 trabalhadores no Brasil…",
+  "grupos": [
+   {
+    "qtd": 3,
+    "cor": "vermelho",
+    "rotulo": "3 ganham até 1 salário mínimo (32,2%)"
+   },
+   {
+    "qtd": 4,
+    "cor": "laranja",
+    "rotulo": "4 ganham entre 1 e 2 mínimos (até R$ 3.242)"
+   },
+   {
+    "qtd": 3,
+    "cor": "cinza",
+    "rotulo": "3 ganham mais de 2 mínimos"
+   }
+  ],
+  "serie": [
+   {
+    "ano": "2019",
+    "valor": "30%"
+   },
+   {
+    "ano": "2022",
+    "valor": "35,6%"
+   },
+   {
+    "ano": "2026",
+    "valor": "32,2%"
+   }
+  ],
+  "manchete": "7 EM CADA 10 GANHAM ATÉ 2 MÍNIMOS.",
+  "subtitulo": "A fatia de quem vive com até 1 mínimo ainda é maior que em 2019.",
+  "rodape": "IBGE, Pnad Contínua (2º trimestre de 2026, 4intelligence; 2019 e 2022, LCA). Bonequinhos arredondados para 10."
+ },
+ {
+  "tipo": "placar",
+  "chamada": "Placar do Congresso",
+  "titulo": "PT e PL brigam no palanque. E no voto, quando o assunto é dinheiro e poder de político?",
+  "lados": [
+   "PT",
+   "PL"
+  ],
+  "itens": [
+   {
+    "tema": "Aumento do próprio salário (e de presidente e ministros)",
+    "data": "20/12/2022 · urgência",
+    "a": "sim",
+    "a_txt": "49×1",
+    "b": "div",
+    "b_txt": "29×29",
+    "res": "rachado"
+   },
+   {
+    "tema": "Lei das Estatais: libera político para dirigir estatal",
+    "data": "13/12/2022",
+    "a": "sim",
+    "a_txt": "48×1",
+    "b": "sim",
+    "b_txt": "31×22",
+    "res": "juntos"
+   },
+   {
+    "tema": "Fundão eleitoral de R$ 4,9 bi (Orçamento 2024)",
+    "data": "22/12/2023",
+    "a": "sim",
+    "a_txt": "bancada a favor",
+    "b": "sim",
+    "b_txt": "bancada a favor",
+    "res": "juntos"
+   },
+   {
+    "tema": "Perdão de multas dos partidos (PEC da Anistia)",
+    "data": "11/07/2024",
+    "a": "sim",
+    "a_txt": "57×3",
+    "b": "sim",
+    "b_txt": "48×29",
+    "res": "juntos"
+   },
+   {
+    "tema": "Mais deputados: de 513 para 531 (1ª votação)",
+    "data": "06/05/2025",
+    "a": "sim",
+    "a_txt": "36×26",
+    "b": "nao",
+    "b_txt": "21×63",
+    "res": "separados"
+   },
+   {
+    "tema": "Mais deputados: votação final",
+    "data": "25/06/2025",
+    "a": "sim",
+    "a_txt": "42×3",
+    "b": "sim",
+    "b_txt": "70×6",
+    "res": "juntos"
+   },
+   {
+    "tema": "PEC da Blindagem (proteção a parlamentares)",
+    "data": "16/09/2025",
+    "a": "nao",
+    "a_txt": "12×51",
+    "b": "sim",
+    "b_txt": "83×0",
+    "res": "separados"
+   },
+   {
+    "tema": "Fundão de R$ 4,9 bi para 2026",
+    "data": "04/12/2025",
+    "a": "sv",
+    "b": "sv",
+    "res": "escondido"
+   }
+  ],
+  "manchete": "NO PALANQUE, INIMIGOS. EM 4 DE 8, DO MESMO LADO.",
+  "subtitulo": "E no fundão de 2026 ninguém sabe quem votou: não teve voto nominal.",
+  "rodape": "Votos na Câmara (sim × não da bancada): Gazeta do Povo, Congresso em Foco, Terra e InfoMoney; fundão 2024: O Antagonista; fundão 2026: Guararema News. Lista completa em VITRINE_INFOGRAFICOS_FONTES.md.",
+  "aria": "Placar de 8 votações na Câmara sobre salário, fundão, anistia a partidos, número de deputados e blindagem: PT e PL ficaram do mesmo lado em 4, em lados opostos ou divididos em 3, e em 1 não houve voto nominal."
+ },
+ {
+  "tipo": "memoria",
+  "chamada": "Caso Banco Master",
+  "titulo": "A notícia de hoje é só o capítulo mais novo",
+  "contador": "384 DIAS DE CASO",
+  "itens": [
+   {
+    "data": "18/11/2025",
+    "texto": "Banco Central fecha o Banco Master; PF prende o dono, Daniel Vorcaro",
+    "estado": "velho"
+   },
+   {
+    "data": "2025–2026",
+    "texto": "FGC paga mais de R$ 50 bilhões a cerca de 800 mil investidores: o maior resgate da história do fundo",
+    "estado": "velho"
+   },
+   {
+    "data": "set/2026",
+    "texto": "PF: R$ 12,2 bi em créditos sem comprovação foram passados ao BRB, banco público do DF",
+    "estado": "velho"
+   },
+   {
+    "data": "nov/2026",
+    "texto": "10 fases, 21 prisões e R$ 28 bi em bens bloqueados",
+    "estado": "velho"
+   },
+   {
+    "data": "23/11/2026",
+    "texto": "Relatórios que citam 4 ministros do STF chegam à PGR",
+    "estado": "hoje"
+   },
+   {
+    "data": "Ainda sem resposta",
+    "texto": "A PGR decide se abre investigação. Quem pagou a conta de verdade?",
+    "estado": "aberto"
+   }
+  ],
+  "manchete": "NÃO É NOTÍCIA NOVA. É O MESMO CASO HÁ 1 ANO.",
+  "subtitulo": "Cada manchete nova empurra a anterior para o esquecimento. A gente não esquece.",
+  "rodape": "Diário do Comércio (18/11/2026), Gazeta do Povo (22/11/2026), O Tempo (23/11/2026). Ser citado não significa ter cometido crime."
+ }
+]

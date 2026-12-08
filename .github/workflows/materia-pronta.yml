@@ -1,0 +1,21 @@
+name: Matéria pronta (rascunho)
+# Empurrar o branch materia-pronta/<pasta> publica (ou atualiza) base_mestre/sites/aloinss_materias_prontas/<pasta>/materia.json.
+on:
+  push:
+    branches: ["materia-pronta/**"]
+permissions:
+  contents: read
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - run: pip install -q requests pillow numpy
+      - name: Publicar (rascunho)
+        env:
+          WP_ALOINSS_USUARIO: "${{ secrets.WP_ALOINSS_USUARIO }}"
+          WP_ALOINSS_SENHA: "${{ secrets.WP_ALOINSS_SENHA }}"
+          PASTA: "${{ github.ref_name }}"
+        run: python3 videos/subir_youtube/materia_pronta.py "base_mestre/sites/aloinss_materias_prontas/${PASTA#materia-pronta/}"

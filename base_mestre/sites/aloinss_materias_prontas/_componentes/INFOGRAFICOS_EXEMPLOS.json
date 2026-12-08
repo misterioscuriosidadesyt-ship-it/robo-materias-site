@@ -1,0 +1,85 @@
+{
+ "relogios": {
+  "tipo": "relogios",
+  "chamada": "Alô INSS explica",
+  "titulo": "O relógio não volta ao início",
+  "a": {
+   "valor": "10",
+   "unidade": "ANOS",
+   "rotulo": "PRAZO ÚNICO"
+  },
+  "b": {
+   "valor": "10",
+   "unidade": "ANOS",
+   "rotulo": "REJEITADO"
+  },
+  "sinal": "+",
+  "manchete": "10 ANOS. UM ÚNICO PRAZO.",
+  "subtitulo": "Pedir revisão no INSS não faz o relógio recomeçar.",
+  "rodape": "STJ, Tema 1.370 (Primeira Seção, 7 votos a 2). O segundo prazo de 10 anos era uma interpretação jurídica, rejeitada no julgamento.",
+  "aria": "Infográfico: o STJ acolheu o prazo único de 10 anos e rejeitou a tese de somar mais 10 anos depois do pedido de revisão no INSS"
+ },
+ "ampulheta": {
+  "tipo": "ampulheta",
+  "chamada": "Teste do seu prazo",
+  "titulo": "Seu pedido já passou dos 30 dias?",
+  "pergunta": "Há quantos dias você fez o pedido no INSS?",
+  "prazo": 30,
+  "maximo": 120,
+  "padrao": 20,
+  "faixas": [
+   {
+    "ate": 30,
+    "cor": "verde",
+    "titulo": "Ainda dentro dos 30 dias",
+    "texto": "Acompanhe pelo Meu INSS e responda logo qualquer exigência que aparecer."
+   },
+   {
+    "ate": 45,
+    "cor": "amarelo",
+    "titulo": "Passou de 30 dias",
+    "texto": "Pela Lei 15.497/2026, o pedido já deve ir para a força-tarefa do PGB. Antes, isso só acontecia depois de 45 dias. Registre na Ouvidoria e guarde o protocolo."
+   },
+   {
+    "ate": 99999,
+    "cor": "vermelho",
+    "titulo": "Demora longa",
+    "texto": "Reclame na Ouvidoria (135 ou Meu INSS). Se continuar parado, o caminho é a Justiça, com mandado de segurança. Veja as saídas mais abaixo."
+   }
+  ],
+  "rodape": "Lei 15.497/2026 (prazo para entrar na força-tarefa do PGB caiu de 45 para 30 dias). Orientação educativa: o seu caso pode ter regras próprias.",
+  "fonte_url": "https://planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15497.htm",
+  "fonte_nome": "Ler a Lei 15.497/2026",
+  "manchete": "PRAZO AGORA: 30 DIAS. ANTES ERAM 45.",
+  "subtitulo": "Passou disso, o pedido tem que ir para a força-tarefa do INSS."
+ },
+ "estrada": {
+  "tipo": "estrada",
+  "chamada": "Radar da Justiça",
+  "titulo": "Tema 1.370 do STJ",
+  "marcos": [
+   {
+    "data": "12/08/2025",
+    "texto": "STJ escolhe o tema",
+    "estado": "ja"
+   },
+   {
+    "data": "03/12/2026",
+    "texto": "Julgamento: 7 a 2",
+    "estado": "ja"
+   },
+   {
+    "data": "Agora",
+    "texto": "Esperando o acórdão",
+    "estado": "agora"
+   },
+   {
+    "data": "Depois",
+    "texto": "Vale para os processos parados",
+    "estado": "futuro"
+   }
+  ],
+  "rodape": "Fonte: STJ.",
+  "manchete": "DECIDIDO: 10 ANOS. FALTA SÓ O TEXTO FINAL."
+ }
+}
