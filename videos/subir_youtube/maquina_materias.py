@@ -198,7 +198,8 @@ def confere(j, fontes_txt, memoria_txt, guia=False):
         prob.append("o texto veio sem acentos; escreva em português correto")
     if not re.search(r"\d", j.get("titulo_seo", "")):
         prob.append("o título SEO precisa ter um número")
-    internos = sum(s.get("html", "").count("aloinss.com/") for s in j["secoes"])
+    dom = M.WP.split("//")[-1].split("/")[0] + "/"   # 08/12: vale para aloinss e manualdoidoso
+    internos = sum(s.get("html", "").count(dom) for s in j["secoes"])
     if internos < 2 and memoria_txt:
         prob.append("coloque pelo menos 2 links para matérias nossas (lista fornecida) NO MEIO do texto, onde ajudam a explicar")
     base_nums = _nums(fontes_txt + " " + memoria_txt)

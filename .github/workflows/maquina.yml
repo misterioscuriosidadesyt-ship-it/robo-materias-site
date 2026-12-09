@@ -28,6 +28,8 @@ jobs:
           GEMINI_API_KEY_ENTRETENIMENTO: "${{ secrets.GEMINI_API_KEY_ENTRETENIMENTO }}"
           WP_ALOINSS_USUARIO: "${{ secrets.WP_ALOINSS_USUARIO }}"
           WP_ALOINSS_SENHA: "${{ secrets.WP_ALOINSS_SENHA }}"
+          WP_MANUAL_USUARIO: "${{ secrets.WP_MANUAL_USUARIO }}"
+          WP_MANUAL_SENHA: "${{ secrets.WP_MANUAL_SENHA }}"
           PAUTA: "${{ github.ref_name }}"
           QUANTAS: "${{ github.event.inputs.quantas || '1' }}"
         run: |

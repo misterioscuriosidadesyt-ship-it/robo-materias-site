@@ -13,8 +13,8 @@
   "simulacao": "https://manualdoidoso.com.br/simule-agora/"
  },
  "manualdoidoso": {
-  "ativo": false,
-  "_obs": "Falta confirmar usuário e senha de aplicativo do manualdoidoso.com.br no GitHub (existe WP_MANUAL_SENHA; falta o usuário). Até lá a máquina não publica neste canal.",
+  "ativo": true,
+  "_obs": "Ativado 08/12/2026 (Ana). Segredos WP_MANUAL_USUARIO e WP_MANUAL_SENHA no repo robo-materias-site. Na fila, use canal=manualdoidoso.",
   "site": "https://manualdoidoso.com.br",
   "wp": "https://manualdoidoso.com.br/wp-json",
   "segredo_usuario": "WP_MANUAL_USUARIO",
