@@ -394,6 +394,10 @@ def main():
     os.environ["WP_ALOINSS_SENHA"] = os.environ.get(perfil["segredo_senha"], "")
     auth = (os.environ["WP_ALOINSS_USUARIO"], os.environ["WP_ALOINSS_SENHA"])
     print(f"Máquina: pauta {escolha['id']} — {escolha['tema']}")
+    t = requests.get(f"{M.WP}/wp/v2/users/me", auth=auth, headers=UA, timeout=60)   # 08/12: confere a senha ANTES de gastar o Gemini
+    print(f"Máquina: login no site {perfil['site']}: {t.status_code} usuário_len={len(auth[0])} senha_len={len(auth[1])} {t.text[:200]}")
+    if t.status_code != 200:
+        sys.exit(1)
 
     fontes = [(u, texto_da_fonte(u)) for u in escolha["fontes"].split() if u.startswith("http")]
     memoria = memoria_ligada(escolha["tema"] + " " + escolha["palavra_chave"])
