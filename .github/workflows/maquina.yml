@@ -36,7 +36,7 @@ jobs:
           GEMINI_API_KEY_ENTRETENIMENTO: "${{ secrets.GEMINI_API_KEY_ENTRETENIMENTO }}"
           GEMINI_API_KEY_MATERIAS: "${{ secrets.GEMINI_API_KEY_MATERIAS }}"
           GEMINI_API_KEY_MATERIAS_2: "${{ secrets.GEMINI_API_KEY_MATERIAS_2 }}"
-          GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}"
+          GROQ_API_KEY: "${{ secrets.GROQ_API_KEY || secrets.CHAVE_API_GROQ }}"   # Ana cadastrou como CHAVE_API_GROQ (10/12)
           OPENROUTER_API_KEY: "${{ secrets.OPENROUTER_API_KEY }}"
           MISTRAL_API_KEY: "${{ secrets.MISTRAL_API_KEY }}"
           WP_ALOINSS_USUARIO: "${{ secrets.WP_ALOINSS_USUARIO }}"
