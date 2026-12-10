@@ -1,4 +1,4 @@
-# Última rodada da máquina de matérias — 10/12/2026 01:34
+# Última rodada da máquina de matérias — 10/12/2026 01:41
 
 Só conferência: nenhuma matéria escrita, nenhuma cota gasta.
 
@@ -11,7 +11,7 @@ Só conferência: nenhuma matéria escrita, nenhuma cota gasta.
 | GEMINI_API_KEY_ESTILO_GRATIS | cadastrado |
 | GEMINI_API_KEY_ENTRETENIMENTO | cadastrado |
 | GROQ_API_KEY | cadastrado |
-| OPENROUTER_API_KEY | — (não cadastrado) |
+| OPENROUTER_API_KEY | cadastrado |
 | MISTRAL_API_KEY | — (não cadastrado) |
 
 ## As chaves abrem?
@@ -22,3 +22,4 @@ Só conferência: nenhuma matéria escrita, nenhuma cota gasta.
 | Gemini chave 3 | abre |
 | Groq | abre — modelos: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b |
 | Groq (todos) | allam-2-7b (4096), canopylabs/orpheus-arabic-saudi (4000), canopylabs/orpheus-v1-english (4000), meta-llama/llama-prompt-guard-2-22m (512), meta-llama/llama-prompt-guard-2-86m (512), openai/gpt-oss-120b (131072), openai/gpt-oss-20b (131072), openai/gpt-oss-safeguard-20b (131072), qwen/qwen3.8-27b (131072), whisper-large-v3 (448), whisper-large-v3-turbo (448) |
+| OpenRouter | abre — grátis: nenhum achado |
