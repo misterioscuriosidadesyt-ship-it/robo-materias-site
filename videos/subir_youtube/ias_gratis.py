@@ -21,8 +21,8 @@ MODELOS_GEMINI = ("gemini-3.5-flash", "gemini-3.5-flash-lite")
 
 # Preferência por qualidade em português; o robô confere na hora quais existem (os nomes mudam com o tempo)
 PREF_GROQ = ("gpt-oss-120b", "qwen3", "gpt-oss-20b", "llama-4-scout", "kimi-k2")   # 10/12: o Groq só tem estes de texto hoje
-PREF_OPENROUTER = ("deepseek/deepseek-chat", "deepseek/deepseek-v3", "deepseek/deepseek-r1", "qwen/qwen3-235b",
-                   "meta-llama/llama-3.3-70b", "meta-llama/llama-4", "google/gemma-3-27b", "mistralai/mistral-small")
+PREF_OPENROUTER = ("google/gemma-4-31b", "nvidia/nemotron-3-ultra", "meta/muse-ember", "nvidia/nemotron-3.5-super",
+                   "google/gemma-4-26b", "deepseek/", "qwen/qwen3")   # 10/12: grátis que existem hoje
 PREF_MISTRAL = ("mistral-medium-latest", "mistral-small-latest", "mistral-large-latest")
 
 _esgotadas = set()     # chave/modelo que recusou por cota nesta rodada: não tenta de novo na reescrita
@@ -95,12 +95,13 @@ def gratis_openrouter(dados):
     return [m for m in dados if _zero((m.get("pricing") or {}).get("prompt"))
             and _zero((m.get("pricing") or {}).get("completion"))
             and int(m.get("context_length") or 0) >= 16000
-            and "router" not in m["id"]]
+            and m["id"].endswith(":free") and not m["id"].startswith("~")
+            and not re.search(r"lyria|toolcall|lfm-|router|nano", m["id"])]
 
 
 def modelos_openrouter():
     ids = [m["id"] for m in gratis_openrouter(_lista_openrouter())]
-    return (_ordena(ids, PREF_OPENROUTER) or ids)[:3]
+    return _ordena(ids, PREF_OPENROUTER)[:3]
 
 
 def modelos_mistral():
