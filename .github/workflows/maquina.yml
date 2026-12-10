@@ -2,10 +2,18 @@ name: Máquina de matérias (rascunho)
 # Repositório PÚBLICO só da máquina de matérias do aloinss.com (Ana, 08/12/2026: minutos grátis do GitHub).
 # Dispara: botão "Run workflow" (escolhe quantas matérias) ou push num branch maquina/pauta-<id>.
 # Relógio LIGADO (Ana, 09/12): 1 matéria por dia; depois subir para 3 (trocar o cron por "37 10,15,20 * * *"). Rodízio: 2 normais : 1 achado (linha X).
+# 09/12 (Ana): IAs GRÁTIS de reserva — Gemini → Groq → OpenRouter (:free) → Mistral. Nenhuma chave paga.
+#   Testar uma IA só: branch maquina/pauta-<id>-groq (ou -gemini, -openrouter, -mistral), ou o campo "ia" do botão.
+#   Conferir os segredos sem escrever nada: push no branch maquina/conferir (resultado em _logs/ULTIMA_EXECUCAO.md).
 on:
   workflow_dispatch:
     inputs:
       quantas: { description: "Quantas matérias escrever agora", default: "1" }
+      ia:
+        description: "Forçar uma IA (teste). Vazio = ordem normal"
+        type: choice
+        options: ["", "gemini", "groq", "openrouter", "mistral"]
+        default: ""
   push:
     branches: ["maquina/**"]
   schedule:
@@ -26,13 +34,24 @@ jobs:
           GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"
           GEMINI_API_KEY_ESTILO_GRATIS: "${{ secrets.GEMINI_API_KEY_ESTILO_GRATIS }}"
           GEMINI_API_KEY_ENTRETENIMENTO: "${{ secrets.GEMINI_API_KEY_ENTRETENIMENTO }}"
+          GEMINI_API_KEY_MATERIAS: "${{ secrets.GEMINI_API_KEY_MATERIAS }}"
+          GEMINI_API_KEY_MATERIAS_2: "${{ secrets.GEMINI_API_KEY_MATERIAS_2 }}"
+          GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}"
+          OPENROUTER_API_KEY: "${{ secrets.OPENROUTER_API_KEY }}"
+          MISTRAL_API_KEY: "${{ secrets.MISTRAL_API_KEY }}"
           WP_ALOINSS_USUARIO: "${{ secrets.WP_ALOINSS_USUARIO }}"
           WP_ALOINSS_SENHA: "${{ secrets.WP_ALOINSS_SENHA }}"
           WP_MANUAL_USUARIO: "${{ secrets.WP_MANUAL_USUARIO }}"
           WP_MANUAL_SENHA: "${{ secrets.WP_MANUAL_SENHA }}"
           PAUTA: "${{ github.ref_name }}"
           QUANTAS: "${{ github.event.inputs.quantas || '1' }}"
+          IA_BOTAO: "${{ github.event.inputs.ia || '' }}"
         run: |
+          if [ "$PAUTA" = "maquina/conferir" ]; then python3 videos/subir_youtube/maquina_materias.py --conferir; exit 0; fi
+          IA_FORCADA="$IA_BOTAO"
+          SUF=$(echo "$PAUTA" | sed -n 's#^maquina/pauta-[0-9]*-\(gemini\|groq\|openrouter\|mistral\)$#\1#p')
+          [ -n "$SUF" ] && IA_FORCADA="$SUF"
+          export IA_FORCADA
           ID=$(echo "$PAUTA" | sed -n 's#^maquina/pauta-\([0-9]*\).*#\1#p')
           if [ -n "$ID" ]; then python3 videos/subir_youtube/maquina_materias.py --id "$ID"; exit 0; fi
           for i in $(seq 1 "$QUANTAS"); do python3 videos/subir_youtube/maquina_materias.py || true; done

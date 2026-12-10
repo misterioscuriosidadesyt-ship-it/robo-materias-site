@@ -4,7 +4,7 @@ Como funciona (sem pedir nada a ninguém; roda no GitHub Actions):
   1. Pega a próxima pauta "pendente" em base_mestre/sites/aloinss_materias_prontas/FILA_PAUTAS.csv
      (quem enche a fila: Ana, ChatGPT ou Claude — tema, palavra-chave, linha A–E, links das fontes).
   2. Lê as fontes (só os links da pauta), a MEMÓRIA EDITORIAL e as matérias do site ligadas ao assunto.
-  3. O Gemini grátis escreve no MODELO FINAL (base_mestre/sites/MODELO_FINAL_MATERIA.md) e na voz do canal (PERFIS.json).
+  3. A IA grátis escreve (Gemini; se a cota acabar: Groq → OpenRouter :free → Mistral — ias_gratis.py, 09/12/2026) no MODELO FINAL (base_mestre/sites/MODELO_FINAL_MATERIA.md) e na voz do canal (PERFIS.json).
   4. Confere: tamanho, palavra-chave, acentos, título com número, URL curto, links internos no meio do texto,
      e se TODO número do painel está nas fontes (número sem fonte = refaz). Até 3 tentativas.
   5. Monta os componentes (painel, verificador, radar) e publica em RASCUNHO pelo materia_pronta.py
@@ -23,6 +23,7 @@ import materia_site as M
 import materia_pronta as P
 import componentes_site as C
 import infograficos_site as IG
+import ias_gratis as IA
 
 BASE = "base_mestre/sites/aloinss_materias_prontas"
 FILA = f"{BASE}/FILA_PAUTAS.csv"
@@ -30,6 +31,7 @@ MEMO = f"{BASE}/MEMORIA_EDITORIAL.csv"
 USO_IG = f"{BASE}/_componentes/USO_INFOGRAFICOS.csv"   # 07/12 (Ana): cada notícia explicada de um jeito diferente
 PERFIS = f"{BASE}/_componentes/PERFIS.json"
 MODELO = "base_mestre/sites/MODELO_FINAL_MATERIA.md"
+LOGS = f"{BASE}/_logs"                                   # 09/12 (Ana): cada rodada diz qual IA escreveu
 BR = datetime.timezone(datetime.timedelta(hours=-3))
 UA = {"User-Agent": "Mozilla/5.0 (compatible; AloINSS-robo/1.0; +https://aloinss.com)"}
 
@@ -41,9 +43,9 @@ def le_csv(caminho):
 
 
 def grava_csv(caminho, linhas):
-    campos = list(linhas[0].keys())
+    campos = list(dict.fromkeys(k for l in linhas for k in l.keys()))   # coluna nova (ex.: "ia") entra sem quebrar as antigas
     with open(caminho, "w", encoding="utf-8-sig", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=campos, delimiter=";")
+        w = csv.DictWriter(f, fieldnames=campos, delimiter=";", restval="")
         w.writeheader()
         w.writerows(linhas)
 
@@ -187,7 +189,10 @@ def confere(j, fontes_txt, memoria_txt, guia=False):
     jj = dict(j, secoes=[dict(s, html=re.sub(r"(?s)<script.*?</script>", "", s.get("html", ""))) for s in j["secoes"]])
     n, pal = M.conta_kw(jj)
     dens = 100 * n / max(pal, 1)
-    if not lo - 100 <= pal <= hi + 150:
+    if pal > hi:          # 09/12 (Ana): passou do limite (a do Manual saiu com 1.680) = manda reescrever, mais curta
+        prob.append(f"TEXTO LONGO DEMAIS: tem {pal} palavras e o máximo é {hi:,}".replace(",", ".") +
+                    f"; CORTE cerca de {pal - hi + 100} palavras (tire repetição, frases de enchimento e parágrafos que repetem o painel), mantendo os componentes")
+    elif pal < lo - 100:
         prob.append(f"o texto tem {pal} palavras; escreva entre {lo:,} e {hi:,} palavras".replace(",", ".") +
                     " — resposta logo no 1º parágrafo, direto ao ponto, sem repetir ideia nem encher linguiça")
     if not 0.7 <= dens <= 1.4:
@@ -296,7 +301,20 @@ def escreve(pauta, perfil, fontes, memoria, internas, problemas_antes=None, rasc
     fundos = "; ".join(f"{n}: {t}" for n, t in M.indice_fundos().items())
     mem = "\n".join(f"- {m['assunto']} ({m['data']}): {m['resumo']}. Números: {m['numeros']}. Situação: {m['situacao']}. Link: {m['link']}" for m in memoria) or "(nada)"
     inter = "\n".join(f"- {x['titulo']} ({x['data']}): {x['link']}" for x in internas) or "(nada)"
-    fts = "\n\n".join(f"### FONTE {i + 1}: {u}\n{t}" for i, (u, t) in enumerate(fontes) if t) or "(as fontes não abriram)"
+    def monta(limite_fonte, limite_anterior):
+        fts = "\n\n".join(f"### FONTE {i + 1}: {u}\n{t[:limite_fonte]}" for i, (u, t) in enumerate(fontes) if t) or "(as fontes não abriram)"
+        return _pedido(pauta, perfil, modelo, fundos, mem, inter, fts, problemas_antes, rascunho_antes, limite_anterior)
+    validas = max(1, sum(1 for _, t in fontes if t))
+    j, ia, modelo_ia = IA.escreve_json(monta(14000, 60000), monta(max(2500, 18000 // validas), 6000))
+    if not j:
+        registra([f"- Pauta {pauta['id']}: {pauta['tema']}", "- **Nenhuma IA grátis conseguiu escrever** (cotas esgotadas ou chaves não cadastradas).",
+                  f"- IAs tentadas: {', '.join(IA.NOMES[x] for x in IA.disponiveis()) or 'nenhuma'}",
+                  f"- IA forçada no teste: {os.environ.get('IA_FORCADA') or 'não'}"])
+        M.aviso("nenhuma IA grátis escreveu (cotas esgotadas ou segredos não cadastrados): " + ", ".join(IA.disponiveis() or ["nenhuma"]))
+    return j, ia, modelo_ia
+
+
+def _pedido(pauta, perfil, modelo, fundos, mem, inter, fts, problemas_antes, rascunho_antes, limite_anterior):
     texto = (f"Você é a redação do site {perfil['site']}. Escreva UMA matéria seguindo À RISCA o modelo abaixo.\n\n{modelo}\n\n"
              f"## VOZ DESTE CANAL\n{perfil['voz']}\n\n"
              f"## TAMANHO\n{'GUIA (passo a passo): 1.800 a 2.500 palavras' if pauta['linha'] == 'E' else 'NOTÍCIA: 1.000 a 1.400 palavras'} no total (Ana, 07/12: texto longo sem necessidade é encher linguiça). A resposta vem no 1º parágrafo.\n\n"
@@ -310,34 +328,8 @@ def escreve(pauta, perfil, fontes, memoria, internas, problemas_antes=None, rasc
              f"NÃO repita esses tipos: pense em outra forma de explicar ESTA notícia.")
     if problemas_antes:
         texto += ("\n\n## CORRIJA A VERSÃO ANTERIOR\nProblemas encontrados: " + "; ".join(problemas_antes) +
-                  "\nVersão anterior (ajuste, não comece do zero):\n" + json.dumps(rascunho_antes, ensure_ascii=False)[:60000])
-    # 25/11 (Ana): cota grátis acabou numa chave → usar a dos outros projetos GRÁTIS (nunca a paga)
-    chaves = [c for c in dict.fromkeys(os.environ.get(n, "").strip() for n in
-              ("GEMINI_API_KEY", "GEMINI_API_KEY_ESTILO_GRATIS", "GEMINI_API_KEY_ENTRETENIMENTO")) if c]
-    if not chaves:
-        M.aviso("sem GEMINI_API_KEY")
-    chave = chaves[0]
-    corpo = {"contents": [{"parts": [{"text": texto}]}],
-             "generationConfig": {"responseMimeType": "application/json", "temperature": 0.55, "maxOutputTokens": 30000}}
-    r = None
-    tentativas = [(m, c) for c in chaves for m in ("gemini-3.5-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite")]
-    for k, (modelo_g, chave) in enumerate(tentativas):
-        if k:
-            time.sleep(20)
-        try:
-            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{modelo_g}:generateContent?key={chave}",
-                              json=corpo, timeout=400)
-        except requests.RequestException as e:
-            print("Máquina:", modelo_g, "erro", e)
-            continue
-        if r.status_code == 200:
-            print("Máquina: escreveu com", modelo_g)
-            break
-        print(f"Máquina: {modelo_g} recusou ({r.status_code})")
-    if r is None or r.status_code != 200:
-        M.aviso(f"Gemini recusou: {r.text[:200] if r is not None else ''}")
-    t = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-    return json.loads(t[t.find("{"): t.rfind("}") + 1])
+                  "\nVersão anterior (ajuste, não comece do zero):\n" + json.dumps(rascunho_antes, ensure_ascii=False)[:limite_anterior])
+    return texto
 
 
 # ---------------- fotos reais do banco para capa e cards (07/12/2026) ----------------
@@ -364,8 +356,30 @@ def escolhe_fotos(j, tema):
             s["card_itens"] = [(s.get("card_itens") or [""])[0][:30]]
 
 
+# ---------------- registro de cada rodada (09/12/2026) ----------------
+def registra(linhas_md, linha_csv=None):
+    os.makedirs(LOGS, exist_ok=True)
+    agora = f"{datetime.datetime.now(BR):%d/%m/%Y %H:%M}"
+    with open(f"{LOGS}/ULTIMA_EXECUCAO.md", "w", encoding="utf-8") as f:
+        f.write(f"# Última rodada da máquina de matérias — {agora}\n\n" + "\n".join(linhas_md) + "\n")
+    if linha_csv:
+        caminho = f"{LOGS}/HISTORICO_IAS.csv"
+        hist = le_csv(caminho) if os.path.exists(caminho) else []
+        grava_csv(caminho, hist + [linha_csv])
+
+
+def modo_conferir():
+    segredos, testes = IA.conferir()
+    registra(["Só conferência: nenhuma matéria escrita, nenhuma cota gasta.", "",
+              "## Segredos no repositório robo-materias-site", "| Segredo | Situação |", "|---|---|"] + segredos +
+             ["", "## As chaves abrem?", "| IA | Resultado |", "|---|---|"] + (testes or ["| — | nenhuma chave de IA cadastrada |"]))
+    print("\n".join(segredos + testes))
+
+
 # ---------------- principal ----------------
 def main():
+    if "--conferir" in sys.argv:
+        return modo_conferir()
     fila = le_csv(FILA)
     escolha = None
     if "--id" in sys.argv:
@@ -405,6 +419,7 @@ def main():
     t = requests.get(f"{M.WP}/wp/v2/users/me", auth=auth, headers=UA, timeout=60)   # 08/12: confere a senha ANTES de gastar o Gemini
     print(f"Máquina: login no site {perfil['site']}: {t.status_code} usuário_len={len(auth[0])} senha_len={len(auth[1])} {t.text[:200]}")
     if t.status_code != 200:
+        registra([f"- Pauta {escolha['id']}: o login no site {perfil['site']} falhou ({t.status_code}). Nenhuma IA foi usada."])
         sys.exit(1)
 
     fontes = [(u, texto_da_fonte(u)) for u in escolha["fontes"].split() if u.startswith("http")]
@@ -420,19 +435,22 @@ def main():
         lo, hi = (1800, 2500) if escolha.get('linha') == 'E' else (1000, 1400)
         return len(pp) * 10 + abs(100 * n / max(pal, 1) - 1.0) * 20 + (max(0, lo - pal) + max(0, pal - hi)) / 100
 
-    j, prob, melhor = None, None, None
-    for tentativa in range(2):      # 08/12 (Ana: economia de minutos do GitHub): no máximo 2 escritas; pequeno desvio de tamanho/palavra-chave passa
-        j = escreve(escolha, perfil, fontes, memoria, internas, prob, j)
+    j, prob, melhor, quem = None, None, None, []
+    for tentativa in range(3):      # 09/12: repositório público (minutos grátis) — até 3 escritas; passou de 1.400 palavras = reescreve
+        j, ia, modelo_ia = escreve(escolha, perfil, fontes, memoria, internas, prob, j)
+        j["_ia"], j["_modelo_ia"] = ia, modelo_ia
+        quem.append(f"{IA.NOMES.get(ia, ia)} / {modelo_ia}")
         if escolha["palavra_chave"]:
             j["palavra_chave"] = escolha["palavra_chave"]
         prob = confere(j, fontes_txt, memoria_txt, escolha.get('linha') == 'E')
         print(f"Máquina: tentativa {tentativa + 1}: {len(prob)} problema(s)", prob)
         if melhor is None or nota(j, prob) < nota(*melhor):      # guarda a melhor versão, não a última
             melhor = (json.loads(json.dumps(j)), prob)
-        graves = [p for p in prob if not re.match(r"o texto tem \d+ palavras|a palavra-chave exata", p)]
+        graves = [p for p in prob if not re.match(r"o texto tem \d+ palavras|a palavra-chave exata", p)]   # texto LONGO conta como grave
         if not graves:
             break
     j, prob = melhor
+    ia, modelo_ia = j.pop("_ia", ""), j.pop("_modelo_ia", "")
     if prob and any("não está nas fontes" in p for p in prob):     # número sem fonte nunca vai ao site
         for s in j["secoes"]:
             s.pop("painel", None)
@@ -460,21 +478,34 @@ def main():
 
     pasta = f"{BASE}/{datetime.datetime.now(BR):%Y-%m-%d}_{j['slug']}"
     os.makedirs(pasta, exist_ok=True)
+    j["escrito_por"] = f"{IA.NOMES.get(ia, ia)} / {modelo_ia}"     # 09/12 (Ana): toda matéria registra qual IA escreveu
     json.dump(j, open(f"{pasta}/materia.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     pid = P.main(pasta)
 
     escolha.update(status="rascunho" + (" (revisar: " + "; ".join(prob)[:180] + ")" if prob else ""), post_id=str(pid),
-                   data=f"{datetime.datetime.now(BR):%Y-%m-%d %H:%M}")
+                   data=f"{datetime.datetime.now(BR):%Y-%m-%d %H:%M}", ia=j["escrito_por"])
     grava_csv(FILA, fila)
     mem = le_csv(MEMO)
     mem.append({"assunto": escolha["tema"], "data": f"{datetime.datetime.now(BR):%Y-%m-%d}", "resumo": " ".join(j.get("resumo", []))[:300],
                 "numeros": nums, "situacao": "rascunho para aprovar", "proximos_passos": "", "post_id": str(pid),
-                "link": f"{perfil['site']}/{j['slug']}/", "fontes": " | ".join(f["nome"] for f in j.get("fontes", []))[:200]})
+                "link": f"{perfil['site']}/{j['slug']}/", "fontes": " | ".join(f["nome"] for f in j.get("fontes", []))[:200],
+                "ia": j["escrito_por"]})
     grava_csv(MEMO, mem)
     uso = le_csv(USO_IG)
     uso.append({"data": f"{datetime.datetime.now(BR):%Y-%m-%d}", "onde": "site", "post_ou_video": str(pid), "tipo": tipo_ig, "assunto": escolha["tema"]})
     grava_csv(USO_IG, uso)
-    print(f"Máquina: pronto — rascunho {pid}: {perfil['site']}/?p={pid}&preview=true")
+    q = dict(j, secoes=[dict(s, html=re.sub(r"(?s)<script.*?</script>", "", s.get("html", ""))) for s in j["secoes"]])
+    palavras = M.conta_kw(q)[1]
+    link = f"{perfil['site']}/?p={pid}&preview=true"
+    registra([f"- Pauta {escolha['id']}: {escolha['tema']}", f"- Site: {perfil['site']}",
+              f"- **Escrita por: {j['escrito_por']}**", f"- Tentativas: {' → '.join(quem)}",
+              f"- Palavras: {palavras}", f"- Rascunho {pid}: {link}",
+              f"- Conferência: {'tudo certo' if not prob else 'revisar — ' + '; '.join(prob)}",
+              f"- IA forçada no teste: {os.environ.get('IA_FORCADA') or 'não (ordem normal)'}"],
+             {"data": f"{datetime.datetime.now(BR):%Y-%m-%d %H:%M}", "pauta": escolha["id"], "site": perfil["site"],
+              "ia": j["escrito_por"], "forcada": os.environ.get("IA_FORCADA", ""), "tentativas": str(len(quem)),
+              "palavras": str(palavras), "post_id": str(pid), "problemas": "; ".join(prob)[:300]})
+    print(f"Máquina: pronto — rascunho {pid} escrito por {j['escrito_por']}: {link}")
 
 
 if __name__ == "__main__":
