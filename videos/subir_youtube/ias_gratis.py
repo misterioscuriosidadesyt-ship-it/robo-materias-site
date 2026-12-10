@@ -1,6 +1,6 @@
 """IAs GRÁTIS DE RESERVA da máquina de matérias (Ana, 09/12/2026: "quando a cota do Gemini acabar").
 
-Ordem: Gemini (chaves grátis) → Groq → OpenRouter (só modelos ":free") → Mistral (plano Experiment).
+Ordem (10/12): Gemini (chaves grátis) → OpenRouter (só modelos ":free") → Mistral (plano Experiment) → Groq.
 Tudo SEM cartão e SEM crédito: nenhuma chave paga entra aqui (GEMINI_API_KEY_PAGA nunca é lida).
 O GitHub Models saiu da lista: o GitHub desligou o serviço em 30/07/2026.
 
@@ -11,7 +11,7 @@ IA_FORCADA=gemini|groq|openrouter|mistral usa só aquela (para testar uma por um
 import json, os, re, time
 import requests
 
-ORDEM = ("gemini", "groq", "openrouter", "mistral")
+ORDEM = ("gemini", "openrouter", "mistral", "groq")   # 10/12: Groq grátis só aceita pedido pequeno (8 mil tokens por minuto) — não cabe matéria inteira; fica por último
 NOMES = {"gemini": "Gemini (grátis)", "groq": "Groq", "openrouter": "OpenRouter (:free)", "mistral": "Mistral (Experiment)"}
 
 # 1º as chaves separadas só para as matérias (não disputam cota com as vozes dos vídeos), depois as 3 de sempre
@@ -41,7 +41,7 @@ def disponiveis():
     d = []
     if chaves_gemini():
         d.append("gemini")
-    for ia, seg in (("groq", "GROQ_API_KEY"), ("openrouter", "OPENROUTER_API_KEY"), ("mistral", "MISTRAL_API_KEY")):
+    for ia, seg in (("openrouter", "OPENROUTER_API_KEY"), ("mistral", "MISTRAL_API_KEY"), ("groq", "GROQ_API_KEY")):
         if os.environ.get(seg, "").strip():
             d.append(ia)
     forcada = os.environ.get("IA_FORCADA", "").strip().lower()
