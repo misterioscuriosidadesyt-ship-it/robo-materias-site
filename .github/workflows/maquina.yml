@@ -24,7 +24,7 @@ concurrency: { group: maquina-materias, cancel-in-progress: false }
 jobs:
   materia:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
         with: { ref: main, fetch-depth: 1 }
