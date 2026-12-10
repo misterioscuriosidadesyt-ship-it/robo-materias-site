@@ -20,7 +20,7 @@ SEGREDOS_GEMINI = ("GEMINI_API_KEY_MATERIAS", "GEMINI_API_KEY_MATERIAS_2",
 MODELOS_GEMINI = ("gemini-3.5-flash", "gemini-3.5-flash-lite")
 
 # Preferência por qualidade em português; o robô confere na hora quais existem (os nomes mudam com o tempo)
-PREF_GROQ = ("llama-4-scout", "llama-4-maverick", "kimi-k2", "llama-3.3-70b", "gpt-oss-120b")
+PREF_GROQ = ("gpt-oss-120b", "qwen3", "gpt-oss-20b", "llama-4-scout", "kimi-k2")   # 10/12: o Groq só tem estes de texto hoje
 PREF_OPENROUTER = ("deepseek/deepseek-chat", "deepseek/deepseek-v3", "deepseek/deepseek-r1", "qwen/qwen3-235b",
                    "meta-llama/llama-3.3-70b", "meta-llama/llama-4", "google/gemma-3-27b", "mistralai/mistral-small")
 PREF_MISTRAL = ("mistral-medium-latest", "mistral-small-latest", "mistral-large-latest")
