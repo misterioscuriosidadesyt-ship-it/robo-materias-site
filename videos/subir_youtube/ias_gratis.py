@@ -198,6 +198,13 @@ def conferir():
     if os.environ.get("GROQ_API_KEY", "").strip():
         ms = modelos_groq()
         testes.append(f"| Groq | {'abre — modelos: ' + ', '.join(ms) if ms else 'não abriu'} |")
+        try:   # lista completa da conta, para escolher os modelos que cabem a matéria
+            r = requests.get("https://api.groq.com/openai/v1/models", timeout=30,
+                             headers={"Authorization": f"Bearer {os.environ['GROQ_API_KEY'].strip()}"})
+            todos = sorted(f"{m['id']} ({m.get('context_window', '?')})" for m in r.json().get("data", []))
+            testes.append(f"| Groq (todos) | {', '.join(todos)} |")
+        except Exception:
+            pass
     if os.environ.get("OPENROUTER_API_KEY", "").strip():
         try:
             s = requests.get("https://openrouter.ai/api/v1/key", timeout=30,
