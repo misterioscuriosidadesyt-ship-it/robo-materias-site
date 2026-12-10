@@ -75,17 +75,32 @@ def modelos_groq():
     return _ordena(ids, PREF_GROQ)[:3]
 
 
-def modelos_openrouter():
+def _zero(v):
     try:
-        dados = requests.get("https://openrouter.ai/api/v1/models", timeout=30).json().get("data", [])
+        return float(v) == 0
+    except (TypeError, ValueError):
+        return False
+
+
+def _lista_openrouter():
+    try:
+        return requests.get("https://openrouter.ai/api/v1/models", timeout=30).json().get("data", [])
     except Exception as e:
         print("IAs grátis: OpenRouter não listou os modelos", e)
         return []
-    gratis = [m["id"] for m in dados if m["id"].endswith(":free")                      # SÓ grátis
-              and str((m.get("pricing") or {}).get("prompt", "0")) in ("0", "0.0")
-              and str((m.get("pricing") or {}).get("completion", "0")) in ("0", "0.0")
-              and int(m.get("context_length") or 0) >= 32000]
-    return _ordena(gratis, PREF_OPENROUTER)[:3]
+
+
+def gratis_openrouter(dados):
+    """SÓ modelos de preço zero (entrada E saída). Nunca um modelo pago."""
+    return [m for m in dados if _zero((m.get("pricing") or {}).get("prompt"))
+            and _zero((m.get("pricing") or {}).get("completion"))
+            and int(m.get("context_length") or 0) >= 16000
+            and "router" not in m["id"]]
+
+
+def modelos_openrouter():
+    ids = [m["id"] for m in gratis_openrouter(_lista_openrouter())]
+    return (_ordena(ids, PREF_OPENROUTER) or ids)[:3]
 
 
 def modelos_mistral():
@@ -212,7 +227,10 @@ def conferir():
         except Exception:
             s = "erro"
         ms = modelos_openrouter()
-        testes.append(f"| OpenRouter | {'abre' if s == 200 else f'não abriu ({s})'} — grátis: {', '.join(ms) or 'nenhum achado'} |")
+        testes.append(f"| OpenRouter | {'abre' if s == 200 else f'não abriu ({s})'} — escolhidos: {', '.join(ms) or 'nenhum achado'} |")
+        dados = _lista_openrouter()
+        livres = sorted(f"{m['id']} ({m.get('context_length')})" for m in gratis_openrouter(dados))
+        testes.append(f"| OpenRouter (todos os grátis) | {len(dados)} modelos no total; grátis: {', '.join(livres) or 'nenhum'} |")
     if os.environ.get("MISTRAL_API_KEY", "").strip():
         ms = modelos_mistral()
         testes.append(f"| Mistral | {'abre — modelos: ' + ', '.join(ms) if ms else 'não abriu'} |")
