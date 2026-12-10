@@ -1,15 +1,15 @@
 name: Máquina de matérias (rascunho)
 # Repositório PÚBLICO só da máquina de matérias do aloinss.com (Ana, 08/12/2026: minutos grátis do GitHub).
 # Dispara: botão "Run workflow" (escolhe quantas matérias) ou push num branch maquina/pauta-<id>.
-# Relógio automático DESLIGADO (Ana, 08/12): para ligar, tirar o # das 2 linhas do schedule.
+# Relógio LIGADO (Ana, 09/12): 1 matéria por dia; depois subir para 3 (trocar o cron por "37 10,15,20 * * *"). Rodízio: 2 normais : 1 achado (linha X).
 on:
   workflow_dispatch:
     inputs:
       quantas: { description: "Quantas matérias escrever agora", default: "1" }
   push:
     branches: ["maquina/**"]
-#  schedule:
-#    - cron: "23 13,19 * * *"
+  schedule:
+    - cron: "37 10 * * *"   # 1 matéria por dia, 7h37 de Brasília (Ana, 09/12)
 permissions:
   contents: write
 concurrency: { group: maquina-materias, cancel-in-progress: false }

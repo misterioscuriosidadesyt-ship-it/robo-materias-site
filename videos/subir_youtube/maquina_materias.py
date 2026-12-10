@@ -378,7 +378,15 @@ def main():
             m = re.search(r"\d{4}-\d{2}-\d{2}", p.get("video_id", ""))
             return m.group(0) if m else "0000-00-00"
         prontas = [p for p in fila if p["status"].strip() == "pendente" and dia(p) <= hoje]
-        escolha = max(prontas, key=dia) if prontas else None    # o mais atual primeiro (notícia quente), depois os anteriores
+        # 09/12 (Ana): a cada 2 matérias normais, 1 da lista de achados (linha X: erros, Detran, casa, compras...)
+        feitas = sorted([p for p in fila if p["status"].startswith("rascunho") and p.get("data")], key=lambda p: p["data"])
+        vez_do_achado = len(feitas) >= 2 and all(p.get("linha") != "X" for p in feitas[-2:])
+        achados = [p for p in prontas if p.get("linha") == "X"]
+        normais = [p for p in prontas if p.get("linha") != "X"]
+        if vez_do_achado and achados:
+            escolha = achados[0]                                 # na ordem da fila
+        else:
+            escolha = max(normais or achados, key=dia) if (normais or achados) else None   # notícia quente primeiro
     if not escolha:
         print("Máquina: nenhuma pauta pendente na fila.")
         return
@@ -436,6 +444,8 @@ def main():
         j["post_id"] = int(escolha["post_id"])
         j["reaproveitar_imagens"] = True
     j["slug"] = re.sub(r"[^a-z0-9]+", "-", M._norm(j["palavra_chave"])).strip("-")[:45]
+    if escolha.get("categoria"):                       # 09/12: categoria definida na fila vale mais que a do Gemini
+        j["categoria"] = escolha["categoria"]
     j["autoria"] = perfil["autoria"].format(data=f"{datetime.datetime.now(BR):%d/%m/%Y}")
     if re.fullmatch(r"[\w-]{11}", escolha.get("video_id", "").strip()):    # só id do YouTube; "pauta inss 2026-12-09" é a origem
         j["video_id"] = escolha["video_id"].strip()
