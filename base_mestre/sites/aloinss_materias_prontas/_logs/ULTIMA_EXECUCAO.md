@@ -1,10 +1,10 @@
-# Última rodada da máquina de matérias — 12/12/2026 23:17
+# Última rodada da máquina de matérias — 13/12/2026 23:11
 
-- Pauta 22: ATUALIZE O TELEFONE E O ENDEREÇO NO MEU INSS — É ASSIM QUE O INSS TE AVISA
+- Pauta 27: CARTÃO CONSIGNADO NA JUSTIÇA: STJ VAI DECIDIR QUANDO O CONTRATO PODE SER ANULADO
 - Site: https://aloinss.com
 - **Escrita por: Gemini (grátis) / gemini-3.5-flash**
 - Tentativas: Gemini (grátis) / gemini-3.5-flash → Gemini (grátis) / gemini-3.5-flash → Gemini (grátis) / gemini-3.5-flash
-- Palavras: 3079
-- Rascunho 2304: https://aloinss.com/?p=2304&preview=true
-- Conferência: revisar — a palavra-chave exata "atualizar cadastro no Meu INSS" apareceu 33 vezes; use ENTRE 20 E 26 vezes (nem menos, nem mais), espalhadas de forma natural pelo texto; falta o painel com 4 números das fontes (obrigatório)
+- Palavras: 2288
+- Rascunho 2439: https://aloinss.com/?p=2439&preview=true
+- Conferência: revisar — TEXTO LONGO DEMAIS: tem 1420 palavras e o máximo é 1.400; CORTE cerca de 120 palavras (tire repetição, frases de enchimento e parágrafos que repetem o painel), mantendo os componentes
 - IA forçada no teste: não (ordem normal)
