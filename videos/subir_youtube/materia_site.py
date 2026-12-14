@@ -333,6 +333,18 @@ def card(n, titulo, itens):
     return out.getvalue()
 
 
+def alt_capa(titulo):
+    """Texto alternativo da capa: frase simples, sem emoji e sem tudo em maiúsculas (14/12/2026)."""
+    t = re.sub(r"[^\w\s.,:;!?%$/()\-–—'\"ºª°]", "", str(titulo or ""), flags=re.UNICODE)
+    t = " ".join(t.split()).strip(" -–—")
+    if t and sum(c.isupper() for c in t) > 0.6 * sum(c.isalpha() for c in t):
+        t = t.lower()
+        t = t[:1].upper() + t[1:]
+        for sig in ("INSS", "BPC", "LOAS", "STF", "STJ", "CRAS", "PIS", "CPF", "CNIS", "PL", "Lula"):
+            t = re.sub(rf"\b{sig}\b", sig, t, flags=re.I)
+    return f"Capa da matéria: {t}"[:200]
+
+
 def sobe_midia(auth, dados, nome, alt, legenda, tipo="image/jpeg"):
     r = requests.post(f"{WP}/wp/v2/media", data=dados, auth=auth, timeout=180,
                       headers={"Content-Disposition": f'attachment; filename="{nome}"', "Content-Type": tipo})
@@ -382,7 +394,7 @@ def main(pasta):
     capa_id, figs = None, {}
     capa = os.path.join(pasta, ped.get("capa", "capa.jpg"))
     if os.path.exists(capa):
-        m = sobe_midia(auth, open(capa, "rb").read(), f"{j['slug']}-capa{os.path.splitext(capa)[1]}", f"{kw} — {ped['titulo'][:80]}",
+        m = sobe_midia(auth, open(capa, "rb").read(), f"{j['slug']}-capa{os.path.splitext(capa)[1]}", alt_capa(j.get("titulo_seo") or ped["titulo"]),
                        "Capa do vídeo do Alô INSS", "image/png" if capa.lower().endswith(".png") else "image/jpeg")
         capa_id = m and m["id"]
     secs = j["secoes"]
@@ -398,7 +410,7 @@ def main(pasta):
             img = card(n, s.get("card") or s["h2"], s.get("card_itens") or [])
         except Exception as e:
             print("Matéria do site: card falhou", e); continue
-        alt = f"{kw}: {s.get('card') or s['h2']}"
+        alt = f"{kw}: {s.get('card_alt') or s.get('card') or s['h2']}"
         m = sobe_midia(auth, img, f"{j['slug']}-{k + 1}.jpg", alt, s.get("card") or s["h2"])
         if m:
             figs[i] = figura(m, alt, s.get("card") or s["h2"])

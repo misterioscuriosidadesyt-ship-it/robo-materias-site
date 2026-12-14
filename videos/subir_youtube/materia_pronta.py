@@ -59,7 +59,7 @@ def main(pasta):
     if capa_antiga:
         capa_id = capa_antiga
     else:
-        m = M.sobe_midia(auth, img, f"{slug}-capa.jpg", f"{kw} — capa Alô INSS", j["titulo"])
+        m = M.sobe_midia(auth, img, f"{slug}-capa.jpg", M.alt_capa(j["titulo"]), j["titulo"])
         capa_id = m and m["id"]
 
     # cards nas seções marcadas com "fundo" (nunca a mesma imagem duas vezes)
@@ -71,7 +71,7 @@ def main(pasta):
         while n in usados:
             n = n % 50 + 1
         usados.add(n)
-        alt = f"{kw}: {s.get('card') or s['h2']}"
+        alt = f"{kw}: {s.get('card_alt') or s.get('card') or s['h2']}"
         if s.get("foto"):                           # 07/12: card v2 = foto real + título no estilo das thumbs
             if antigas:
                 antigas.pop(0)

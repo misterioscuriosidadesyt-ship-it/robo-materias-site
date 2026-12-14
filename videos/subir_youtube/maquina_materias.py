@@ -333,6 +333,16 @@ def _pedido(pauta, perfil, modelo, fundos, mem, inter, fts, problemas_antes, ras
 
 
 # ---------------- fotos reais do banco para capa e cards (07/12/2026) ----------------
+def corta(texto, n):
+    """Corta no fim da palavra (14/12/2026: nada de "Etapas fundamentais no aplic")."""
+    texto = " ".join(str(texto or "").split())
+    if len(texto) <= n:
+        return texto
+    curto = texto[:n + 1].rsplit(" ", 1)[0]
+    curto = re.sub(r"\s+(de|da|do|das|dos|e|a|o|as|os|na|no|em|para|com|por|ao|à)$", "", curto, flags=re.I)
+    return curto.rstrip(" ,:;-") or texto[:n]
+
+
 def escolhe_fotos(j, tema):
     fotos = le_csv(f"{BASE}/_componentes/FOTOS_CAPA.csv")
     usadas = set()
@@ -352,8 +362,9 @@ def escolhe_fotos(j, tema):
     for s in j["secoes"]:
         if s.get("fundo") and s.get("card"):
             s["foto"] = melhor(s["h2"] + " " + s["card"] + " " + tema)
-            s["card"] = s["card"][:28]
-            s["card_itens"] = [(s.get("card_itens") or [""])[0][:30]]
+            s["card_alt"] = " ".join(str(s["card"]).split())   # texto completo vai para o alt (SEO)
+            s["card"] = corta(s["card"], 28)
+            s["card_itens"] = [corta((s.get("card_itens") or [""])[0], 30)]
 
 
 # ---------------- registro de cada rodada (09/12/2026) ----------------
