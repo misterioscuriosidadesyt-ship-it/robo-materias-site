@@ -1,10 +1,10 @@
-# Última rodada da máquina de matérias — 13/12/2026 23:11
+# Última rodada da máquina de matérias — 15/12/2026 04:58
 
-- Pauta 27: CARTÃO CONSIGNADO NA JUSTIÇA: STJ VAI DECIDIR QUANDO O CONTRATO PODE SER ANULADO
+- Pauta 37: SALÁRIO MÍNIMO PODE IR A R$ 1.741, MAS O IDEAL SERIA DE R$ 7,9 MIL: A CONTA QUE NÃO FECHA
 - Site: https://aloinss.com
 - **Escrita por: Gemini (grátis) / gemini-3.5-flash**
-- Tentativas: Gemini (grátis) / gemini-3.5-flash → Gemini (grátis) / gemini-3.5-flash → Gemini (grátis) / gemini-3.5-flash
-- Palavras: 2288
-- Rascunho 2439: https://aloinss.com/?p=2439&preview=true
-- Conferência: revisar — TEXTO LONGO DEMAIS: tem 1420 palavras e o máximo é 1.400; CORTE cerca de 120 palavras (tire repetição, frases de enchimento e parágrafos que repetem o painel), mantendo os componentes
+- Tentativas: Gemini (grátis) / gemini-3.5-flash → Gemini (grátis) / gemini-3.5-flash-lite → Gemini (grátis) / gemini-3.5-flash
+- Palavras: 1824
+- Rascunho 2545: https://aloinss.com/?p=2545&preview=true
+- Conferência: tudo certo
 - IA forçada no teste: não (ordem normal)
