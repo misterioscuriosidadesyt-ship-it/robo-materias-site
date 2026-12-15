@@ -84,6 +84,30 @@ def querido_diario():
         w = csv.writer(f, delimiter=";"); w.writerow(["data", "cidade", "uf", "busca", "trecho", "link"]); w.writerows(achados)
 
 
+def semanal_extra():
+    """14/12 (Ana: 'pode instalar todos'): clima, velocidade dos sites e o mundo falando do Brasil."""
+    import sys; sys.path.insert(0, AQUI); import apis_gratis as A
+    md = [f"# Radar semanal extra — {HOJE:%d/%m/%Y}\n"]
+    try:
+        al = A.clima_alertas()
+        md.append("## Calor e frio nas capitais (próximos 7 dias) — pauta de alerta para o idoso (Open-Meteo, uso não comercial)")
+        md += [f"- {d} — {c}: **{t}** {v} °C" for d, c, t, v in al] or ["- Nenhum extremo previsto."]
+    except Exception as e: md.append(f"Clima falhou: {e}")
+    md.append("\n## Velocidade dos sites no celular (Google PageSpeed)")
+    for u in ("https://aloinss.com", "https://manualdoidoso.com.br"):
+        try:
+            p = A.pagespeed(u); md.append(f"- {u}: nota **{p['nota']}**/100, carregamento {p['lcp']}. Melhorar: {'; '.join(p['melhorar']) or '—'}")
+        except Exception as e: md.append(f"- {u}: falhou ({str(e)[:80]})")
+    for lingua, rot in (("english", "inglês"), ("spanish", "espanhol")):
+        try:
+            g = A.gdelt("Brazil", lingua, 7, 15)
+            md.append(f"\n## O mundo falando do Brasil em {rot} (GDELT, 7 dias)")
+            md += [f"- [{x['titulo']}]({x['link']}) — {x['site']}" for x in g]
+        except Exception as e: md.append(f"GDELT {rot} falhou: {str(e)[:80]}")
+    open(os.path.join(AQUI, "RADAR_SEMANAL_EXTRA.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
+
+
 if __name__ == "__main__":
     banco_central()
     querido_diario()
+    semanal_extra()

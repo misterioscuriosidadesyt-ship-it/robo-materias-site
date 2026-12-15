@@ -1,0 +1,21 @@
+name: Consulta às APIs grátis
+# 14/12/2026: qualquer conversa do Claude cria consultas/pedidos/<nome>.json e recebe consultas/respostas/<nome>.json. Público = grátis.
+on:
+  push: { branches: [main], paths: ["consultas/pedidos/*.json", "base_mestre/radar_dados/teste_apis.py"] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: consulta-api, cancel-in-progress: false }
+jobs:
+  consulta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - run: python3 consultas/consulta.py
+      - name: Teste geral (quando o teste mudar)
+        run: python3 base_mestre/radar_dados/teste_apis.py || true
+      - run: |
+          git config user.name "robo-consulta"; git config user.email "robo-consulta@users.noreply.github.com"
+          git add -A consultas base_mestre/radar_dados; git diff --cached --quiet && exit 0
+          git commit -q -m "Consulta às APIs"; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
