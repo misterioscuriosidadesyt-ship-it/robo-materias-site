@@ -71,17 +71,32 @@ def memoria_ligada(tema):
 
 
 # ---------------- fontes e site ----------------
+def _jina(url):
+    """14/12/2026 (Ana): Jina Reader grátis e sem chave — lê a página (e PDF) como texto limpo."""
+    try:
+        r = requests.get("https://r.jina.ai/" + url, headers={**UA, "X-Return-Format": "text"}, timeout=60)
+        if r.status_code == 200 and len(r.text) > 300:
+            print("Máquina: fonte lida pelo Jina Reader", url)
+            return re.sub(r"\s+", " ", r.text).strip()[:14000]
+    except Exception as e:
+        print("Máquina: Jina não abriu", url, e)
+    return ""
+
+
 def texto_da_fonte(url):
     try:
         r = requests.get(url, headers=UA, timeout=40)
         r.raise_for_status()
     except Exception as e:
         print("Máquina: fonte não abriu", url, e)
-        return ""
+        return _jina(url)
     t = r.text if "pdf" not in r.headers.get("content-type", "") else ""
     t = re.sub(r"(?is)<(script|style|nav|footer|header|noscript)[^>]*>.*?</\1>", " ", t)
     t = H.unescape(re.sub(r"<[^>]+>", " ", t))
-    return re.sub(r"\s+", " ", t).strip()[:14000]
+    t = re.sub(r"\s+", " ", t).strip()[:14000]
+    if len(t) < 1500:  # página bloqueada, só menu ou PDF: tenta pelo Jina
+        t = _jina(url) or t
+    return t
 
 
 def materias_do_site(auth, kw, tema):
