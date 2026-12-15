@@ -50,17 +50,23 @@ BUSCAS = [  # termos dos diários oficiais municipais que podem virar pauta regi
 ]
 
 
+BASES_QD = ["https://queridodiario.ok.org.br/api", "https://api.queridodiario.ok.org.br"]
+
+
 def querido_diario():
     desde = (HOJE - datetime.timedelta(days=8)).isoformat()
     vistos, achados = set(), []
     for q in BUSCAS:
-        try:
-            r = requests.get("https://api.queridodiario.ok.org.br/gazettes",
-                             params={"querystring": q, "published_since": desde, "size": 10, "excerpt_size": 400,
-                                     "number_of_excerpts": 1, "sort_by": "descending_date"}, headers=UA, timeout=90)
-            r.raise_for_status(); gs = r.json().get("gazettes", [])
-        except Exception as e:
-            print("Querido Diário falhou", q, e); continue
+        gs = None
+        for base in BASES_QD:  # o endereço da API já mudou uma vez; tenta os conhecidos
+            try:
+                r = requests.get(base + "/gazettes",
+                                 params={"querystring": q, "published_since": desde, "size": 10, "excerpt_size": 400,
+                                         "number_of_excerpts": 1, "sort_by": "descending_date"}, headers=UA, timeout=90)
+                r.raise_for_status(); gs = r.json().get("gazettes", []); print("Querido Diário via", base); break
+            except Exception as e:
+                print("Querido Diário falhou", base, q, str(e)[:120])
+        if gs is None: continue
         for g in gs:
             chave = (g.get("territory_id"), g.get("date"), q)
             if chave in vistos: continue
