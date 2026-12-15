@@ -9,16 +9,22 @@ T = 60
 
 
 def _get(url, **kw):
-    r = requests.get(url, headers={**UA, **kw.pop("headers", {})}, timeout=kw.pop("timeout", T), **kw)
+    h = {**UA, **kw.pop("headers", {})}; to = kw.pop("timeout", T)
+    for tentativa in range(4):  # 429/503 = serviço cheio: espera e tenta de novo
+        r = requests.get(url, headers=h, timeout=to, **kw)
+        if r.status_code not in (429, 502, 503) or tentativa == 3: break
+        __import__("time").sleep(8 * (tentativa + 1))
     r.raise_for_status(); return r
 
 
 # ---------------- leis e justiça ----------------
 def lexml(termo, n=5):
     """Leis/normas oficiais. Ex.: lexml("lei 15.497 2026")."""
-    r = _get("https://www.lexml.gov.br/busca/SRU", params={"operation": "searchRetrieve", "version": "1.1",
-             "query": f'dc.title any "{termo}" or dc.description any "{termo}"', "maximumRecords": n})
-    itens = re.findall(r"<srw:recordData>(.*?)</srw:recordData>", r.text, re.S)
+    itens = []
+    for q in (f'dc.title all "{termo}"', f'dc.description all "{termo}"', f'urn any "{termo}"', termo):
+        r = _get("https://www.lexml.gov.br/busca/SRU", params={"operation": "searchRetrieve", "version": "1.1", "query": q, "maximumRecords": n})
+        itens = re.findall(r"<srw:recordData>(.*?)</srw:recordData>", r.text, re.S)
+        if itens: break
     out = []
     for it in itens:
         g = lambda tag: html.unescape((re.search(rf"<dc:{tag}[^>]*>(.*?)</dc:{tag}>", it, re.S) or [None, ""])[1]).strip()
@@ -36,7 +42,17 @@ def _datajud_chave():
             if m: return m.group(1)
         except Exception as e:
             print("DataJud: não li a chave em", u, str(e)[:80])
-    raise RuntimeError("chave pública do DataJud não encontrada")
+    return DATAJUD_CHAVE_DIVULGADA
+
+
+DATAJUD_CHAVE_DIVULGADA = "cDZHYzlZa0JadVREZDJCendQbXY6SkJlTzNjLV9TRENyQk1RdnFKZGRQdw=="  # divulgada pelo CNJ na wiki pública; pode mudar
+
+
+def datajud_teste(tribunal="trf3"):
+    r = requests.post(f"https://api-publica.datajud.cnj.jus.br/api_publica_{tribunal}/_search",
+                      headers={**UA, "Authorization": "APIKey " + _datajud_chave(), "Content-Type": "application/json"},
+                      json={"size": 1, "query": {"match_all": {}}}, timeout=T)
+    r.raise_for_status(); return r.json().get("hits", {}).get("total", {})
 
 
 def datajud(numero_processo, tribunal="trf3"):
@@ -82,7 +98,13 @@ def nominatim(lugar):
 def overpass_inss(cidade, uf=""):
     """Agências do INSS e CRAS de uma cidade no OpenStreetMap."""
     q = f'[out:json][timeout:50];area["name"="{cidade}"]["boundary"="administrative"]["admin_level"="8"]->.a;(nwr(area.a)["name"~"INSS|CRAS",i];);out center 50;'
-    r = requests.post("https://overpass-api.de/api/interpreter", data={"data": q}, headers=UA, timeout=90); r.raise_for_status()
+    r = None
+    for u in ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"):
+        try:
+            r = requests.post(u, data={"data": q}, headers={"User-Agent": "AloINSS-robo/1.0 (alo.meuinss@gmail.com)", "Accept": "*/*"}, timeout=90); r.raise_for_status(); break
+        except Exception as e:
+            print("Overpass:", u, str(e)[:80]); r = None
+    if r is None: raise RuntimeError("Overpass indisponível")
     return [{"nome": e.get("tags", {}).get("name"), "endereco": e.get("tags", {}).get("addr:street", ""),
              "lat": e.get("lat") or e.get("center", {}).get("lat"), "lon": e.get("lon") or e.get("center", {}).get("lon")} for e in r.json().get("elements", [])]
 
@@ -133,6 +155,13 @@ def banco_mundial(indicador="SP.DYN.LE00.IN", pais="BR", anos=5):
     """Indicador do Banco Mundial (ex.: SP.DYN.LE00.IN = expectativa de vida)."""
     d = _get(f"https://api.worldbank.org/v2/country/{pais}/indicator/{indicador}", params={"format": "json", "mrv": anos}).json()
     return [(x["date"], x["value"], x["country"]["value"]) for x in (d[1] if len(d) > 1 and d[1] else [])]
+
+
+def ocde_temas(busca="pension"):
+    """Lista os temas (dataflows) da OCDE que contêm a palavra — para achar o código certo antes de consultar."""
+    t = _get("https://sdmx.oecd.org/public/rest/dataflow/all", headers={"Accept": "application/vnd.sdmx.structure+json"}, timeout=120).json()
+    fl = t.get("data", {}).get("dataflows", [])
+    return [(f"{x['agencyID']},{x['id']},{x['version']}", x.get("name")) for x in fl if busca.lower() in str(x.get("name", "")).lower()][:20]
 
 
 def ocde(dataflow="OECD.SDD.TPS,DSD_PDB@DF_PDB_LV,1.0", chave="BRA+PRT+CHL+USA......", ultimos=1):
@@ -214,8 +243,11 @@ def clima_alertas(min_calor=35, max_frio=8):
 
 
 def pagespeed(url="https://aloinss.com", estrategia="mobile"):
-    """Nota de desempenho do Google (0–100) e o que mais pesa."""
-    d = _get("https://www.googleapis.com/pagespeedonline/v5/runPagespeed", params={"url": url, "strategy": estrategia, "category": "performance"}, timeout=120).json()
+    """Nota de desempenho do Google (0–100) e o que mais pesa. Sem chave a cota é dividida com o mundo todo;
+    com a chave grátis PAGESPEED_KEY (Google Cloud) fica garantido."""
+    p = {"url": url, "strategy": estrategia, "category": "performance"}
+    if __import__("os").environ.get("PAGESPEED_KEY"): p["key"] = __import__("os").environ["PAGESPEED_KEY"]
+    d = _get("https://www.googleapis.com/pagespeedonline/v5/runPagespeed", params=p, timeout=120).json()
     lh = d["lighthouseResult"]; nota = round((lh["categories"]["performance"]["score"] or 0) * 100)
     piores = sorted([(a.get("score") if a.get("score") is not None else 1, a["title"]) for a in lh["audits"].values()
                      if a.get("scoreDisplayMode") == "metricSavings" and (a.get("score") or 1) < 0.9])[:5]
@@ -228,7 +260,7 @@ def osv(pacote="requests", versao="2.25.0", ecossistema="PyPI"):
 
 
 def stackexchange(pergunta, n=5):
-    d = _get("https://api.stackexchange.com/2.3/search/advanced", params={"q": pergunta, "site": "stackoverflow", "order": "desc", "sort": "relevance", "pagesize": n, "accepted": "True"}).json()
+    d = _get("https://api.stackexchange.com/2.3/search/advanced", params={"q": pergunta, "site": "stackoverflow", "order": "desc", "sort": "relevance", "pagesize": n}).json()
     return [{"titulo": html.unescape(i["title"]), "link": i["link"], "respondida": i.get("is_answered")} for i in d.get("items", [])]
 
 
