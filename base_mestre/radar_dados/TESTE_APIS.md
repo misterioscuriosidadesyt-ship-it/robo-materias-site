@@ -1,4 +1,4 @@
-# Teste das APIs grátis — 14/12/2026 23:55
+# Teste das APIs grátis — 15/12/2026 00:09
 
 | API | Resultado | Amostra |
 |---|---|---|
@@ -17,12 +17,37 @@
 | OCDE (lista de temas) | ✅ ok | [["OECD.DAF.CM,DSD_FP@DF_BC,1.0", "Benefit payments and contributions to asset-backed pensions"], ["OECD.DAF.CM,DSD_FP@DF_FPS,1.0", "Asset-backed pensions - mai |
 | OMS | ✅ ok | [[2023, "SEX_MLE", 72.8], [2023, "SEX_FMLE", 79.0]] |
 | Wikipédia | ✅ ok | "Instituto Nacional do Seguro Social" |
-| GDELT | ❌ falhou | 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=Brazil+sourcelang%3Aenglish&mode=artlist&maxrecords=3&format=json |
+| GDELT | ✅ ok | [{"titulo": "Brazil holds rates steady again , keeps cautious tone", "site": "aol.com", "data": "20261209T234500Z", "link": "https://www.aol.com/articles/brazil |
 | Crossref | ✅ ok | [{"titulo": "Volitional control of walking in aging", "ano": 2022, "doi": "10.18632/aging.203986"}] |
 | PubMed | ✅ ok | [{"titulo": "Discharge-Time Functional Status and Frailty as Prognostic Factors for Unplanned Readmission After Acute Heart Failure: A Systematic Review Protoco |
 | Europe PMC | ❌ falhou | HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=60) |
-| Open Food Facts | ❌ falhou | 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?search_terms=biscoito+recheado&json=1&page_size=3&cc=br |
+| Open Food Facts | ✅ ok | [{"nome": "Wafer Recheado com Cobertura Sabor Chocolate", "marca": "Lacta", "acucar_100g": 46, "sodio_100g": 0.201, "nutriscore": "e"}] |
 | Open-Meteo (alertas) | ✅ ok | [["2026-12-15", "Cuiabá", "CALOR", 36.3], ["2026-12-15", "Teresina", "CALOR", 38.6], ["2026-12-16", "Teresina", "CALOR", 38.8]] |
 | PageSpeed | ❌ falhou | 429 Client Error: Too Many Requests for url: https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https%3A%2F%2Faloinss.com&strategy=mobile&category=p |
 | OSV | ✅ ok | 8 |
 | Stack Exchange | ✅ ok | [{"titulo": "How to concatenate two MP4 files using FFmpeg?", "link": "https://stackoverflow.com/questions/7333232/how-to-concatenate-two-mp4-files-using-ffmpeg |
+| Google Notícias RSS | ✅ ok | [{"titulo": "Meu INSS ganha ferramenta de inteligência artificial - Agência Brasil", "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNT19nS1JFNFRpZ |
+| Google Trends RSS | ✅ ok | [{"titulo": "confederação brasileira de futebol", "link": "https://trends.google.com/trending/rss?geo=BR", "data": "Mon, 14 Dec 2026 18:50:00 -0800", "extra": " |
+| RSS INSS (gov.br) | ❌ falhou | 404 Client Error: Not Found for url: https://www.gov.br/inss/pt-br/assuntos/noticias/RSS |
+| RSS Previdência | ❌ falhou | 404 Client Error: Not Found for url: https://www.gov.br/previdencia/pt-br/assuntos/noticias/RSS |
+| RSS MDS | ❌ falhou | 404 Client Error: Not Found for url: https://www.gov.br/mds/pt-br/noticias-e-conteudos/desenvolvimento-social/noticias-desenvolvimento-social/RSS |
+| RSS Agência Brasil | ✅ ok | [{"titulo": "Raoni ensinou que alegria também é forma de resistência, diz professor", "link": "https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2026-12 |
+| RSS canal YouTube | ✅ ok | [{"titulo": "🎹 Turning everyday sounds into music with Gemini 4", "link": "https://www.youtube.com/shorts/-TdPrW_yVek", "data": "2026-12-14T17:00:35+00:00", "ex |
+| Wikipédia mais lidos | ✅ ok | [["Raoni Metuktire", 11276], ["Diego Lopes", 10633], ["Mell Muzzillo", 7696], ["Lee Majors", 7455], ["JonBenét Ramsey", 6090]] |
+| MDS/SAGI município | ❌ falhou | Expecting value: line 1 column 1 (char 0) |
+| dados.gov.br | ❌ falhou | 401 Client Error: Unauthorized for url: https://dados.gov.br/api/3/action/package_search?q=INSS&rows=2 |
+| TCU acórdãos | ✅ ok | [{"titulo": "ACÓRDÃO DE RELAÇÃO 3406/2026 ATA 48/2026 - PLENÁRIO", "data": "02/12/2026", "resumo": "", "link": "https://contas.tcu.gov.br/pesquisaJurisprudencia |
+| Wayback Machine | ⚠️ vazio | null |
+| NASA imagens | ✅ ok | [{"titulo": "Nearside of the Moon", "data": "2009-09-24", "id": "PIA12235", "preview": "https://images-assets.nasa.gov/image/PIA12235/PIA12235~medium.jpg", "arq |
+| Museu Met | ❌ falhou | 410 Client Error: Gone for url: https://collectionapi.metmuseum.org/public/collection/v1/search?q=Brazil&hasImages=true |
+| Art Institute | ❌ falhou | 403 Client Error: Forbidden for url: https://api.artic.edu/api/v1/artworks/search?q=landscape&limit=1&fields=id%2Ctitle%2Cdate_display%2Cimage_id%2Cis_public_do |
+| Biblioteca do Congresso | ✅ ok | [{"titulo": "The United States and Brazil: Expanding Frontiers, Comparing Cultures", "data": null, "imagem": "https://www.loc.gov/static/collections/united-stat |
+| Wikidata | ✅ ok | [{"id": "Q313211", "nome": "Alberto Santos-Dumont", "descricao": "French-Brazilian aviation pioneer (1873-1932)"}] |
+| Gutendex | ❌ falhou | 503 Server Error: Service Unavailable for url: https://gutendex.com/books?search=Machado&languages=pt |
+| Nager feriados | ✅ ok | 17 |
+| QR Code | ✅ ok | "/home/runner/work/robo-materias-site/robo-materias-site/consultas/arquivos/teste_qr.png" |
+| MyMemory tradução | ✅ ok | "Retirees receive a 13th-month bonus in December" |
+| Dicionário inglês | ✅ ok | [{"palavra": "pension", "fonetica": "/ˈpɛnʃ(ə)n/", "sentido": "An annuity paid regularly as benefit due to a retired employee, serviceman etc. in consideration  |
+| ccMixter músicas | ✅ ok | [{"titulo": "I dunno", "artista": "grapes", "licenca": "http://creativecommons.org/licenses/by/3.0/", "comercial_ok": true, "mp3": "https://ccmixter.org/content |
+| Pollinations imagem | ✅ ok | "/home/runner/work/robo-materias-site/robo-materias-site/consultas/arquivos/teste_pollinations.jpg" |
+| edge-tts voz | ✅ ok | "/home/runner/work/robo-materias-site/robo-materias-site/consultas/arquivos/teste_voz.mp3" |
