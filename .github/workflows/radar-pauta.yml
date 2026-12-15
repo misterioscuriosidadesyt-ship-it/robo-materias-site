@@ -1,0 +1,19 @@
+name: Radar de pauta diário (RSS grátis)
+# 15/12/2026: Google Notícias, Google Trends, gov.br, Agência Brasil, Wikipédia e concorrentes. Repositório PÚBLICO = minutos grátis.
+on:
+  schedule: [{ cron: "37 9 * * *" }]   # todo dia 6h37 de Brasília
+  workflow_dispatch:
+  push: { branches: [main], paths: ["base_mestre/radar_dados/radar_pauta.py", "base_mestre/radar_dados/CANAIS_CONCORRENTES.csv"] }
+permissions: { contents: write }
+concurrency: { group: radar-pauta, cancel-in-progress: false }
+jobs:
+  pauta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python3 base_mestre/radar_dados/radar_pauta.py
+      - run: |
+          git config user.name "robo-radar"; git config user.email "robo-radar@users.noreply.github.com"
+          git add base_mestre/radar_dados; git diff --cached --quiet && exit 0
+          git commit -q -m "Radar de pauta do dia"; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done

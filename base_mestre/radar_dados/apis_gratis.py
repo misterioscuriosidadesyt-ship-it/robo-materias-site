@@ -264,6 +264,185 @@ def stackexchange(pergunta, n=5):
     return [{"titulo": html.unescape(i["title"]), "link": i["link"], "respondida": i.get("is_answered")} for i in d.get("items", [])]
 
 
+# ======================= 15/12/2026: mais 22 APIs sem chave (levantamento do Claude; Ana: "vamos colocar todas") =======================
+import os, xml.etree.ElementTree as ET
+ARQ = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "consultas", "arquivos")
+
+
+def _rss(url, n=15):
+    t = _get(url, timeout=60).text
+    t = re.sub(r"^[^<]+", "", t)
+    root = ET.fromstring(t.encode("utf-8"))
+    ns = {"a": "http://www.w3.org/2005/Atom", "media": "http://search.yahoo.com/mrss/", "ht": "https://trends.google.com/trending/rss"}
+    itens = root.findall(".//item") or root.findall(".//a:entry", ns)
+    out = []
+    for i in itens[:n]:
+        tit = (i.findtext("title") or i.findtext("a:title", namespaces=ns) or "").strip()
+        lk = i.findtext("link") or ((i.find("a:link", ns).get("href")) if i.find("a:link", ns) is not None else "")
+        dt = i.findtext("pubDate") or i.findtext("a:published", namespaces=ns) or ""
+        extra = i.findtext("ht:approx_traffic", namespaces=ns) or ""
+        out.append({"titulo": html.unescape(tit), "link": (lk or "").strip(), "data": dt, "extra": extra})
+    return out
+
+
+def google_noticias(busca="INSS", n=15):
+    """Notícias novas do Google Notícias (Brasil) sobre o assunto."""
+    return _rss(f"https://news.google.com/rss/search?q={requests.utils.quote(busca)}+when:1d&hl=pt-BR&gl=BR&ceid=BR:pt-419", n)
+
+
+def google_trends(pais="BR", n=20):
+    """O que o país está buscando agora (Google Trends)."""
+    return _rss(f"https://trends.google.com/trending/rss?geo={pais}", n)
+
+
+FEEDS_OFICIAIS = {"INSS": "https://www.gov.br/inss/pt-br/assuntos/noticias/RSS",
+                  "Previdência": "https://www.gov.br/previdencia/pt-br/assuntos/noticias/RSS",
+                  "MDS": "https://www.gov.br/mds/pt-br/noticias-e-conteudos/desenvolvimento-social/noticias-desenvolvimento-social/RSS",
+                  "Agência Brasil": "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml"}
+
+
+def noticias_oficiais(fonte="INSS", n=10):
+    return _rss(FEEDS_OFICIAIS[fonte], n)
+
+
+def youtube_canal_rss(channel_id, n=5):
+    """Últimos vídeos de um canal (concorrente) sem gastar cota do YouTube."""
+    return _rss(f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}", n)
+
+
+def wikipedia_mais_lidos(lang="pt", n=20):
+    d = (datetime.date.today() - datetime.timedelta(days=1))
+    j = _get(f"https://wikimedia.org/api/rest_v1/metrics/pageviews/top/{lang}.wikipedia/all-access/{d:%Y/%m/%d}").json()
+    arts = [a for a in j["items"][0]["articles"] if ":" not in a["article"] and a["article"] not in ("Main_Page", "Wikipédia:Página_principal", "Especial:Pesquisar")]
+    return [(a["article"].replace("_", " "), a["views"]) for a in arts[:n]]
+
+
+def mds_municipio(codigo_ibge):
+    """Dados sociais do município no MDS/SAGI (BPC, Bolsa Família…). Campos variam: devolve o registro mais recente."""
+    c6 = str(codigo_ibge)[:6]
+    d = _get("https://aplicacoes.mds.gov.br/sagi/servicos/misocial", params={"q": f"codigo_ibge:{c6}", "rows": 1, "sort": "anomes_s desc", "wt": "json"}, timeout=90).json()
+    docs = d.get("response", {}).get("docs", [])
+    return {k: v for k, v in (docs[0].items() if docs else []) if any(p in k.lower() for p in ("bpc", "bolsa", "anomes", "municipio", "codigo", "idoso", "deficien"))}
+
+
+def dados_gov(busca="INSS benefícios município", n=5):
+    """Catálogo de dados abertos do governo (conjuntos sobre o assunto)."""
+    d = _get("https://dados.gov.br/api/3/action/package_search", params={"q": busca, "rows": n}).json()
+    return [{"titulo": p.get("title"), "orgao": (p.get("organization") or {}).get("title"), "link": f"https://dados.gov.br/dados/conjuntos-dados/{p.get('name')}"} for p in d["result"]["results"]]
+
+
+def tcu_acordaos(n=10):
+    """Últimos acórdãos do TCU (decisões sobre gastos públicos)."""
+    d = _get("https://dados-abertos.apps.tcu.gov.br/api/acordao/recupera-acordaos", params={"inicio": 0, "quantidade": n}, timeout=90).json()
+    return [{"titulo": a.get("titulo") or a.get("tipo"), "data": a.get("dataSessao"), "resumo": (a.get("sumario") or "")[:300], "link": a.get("urlAcordao") or a.get("urlArquivo")} for a in d]
+
+
+def wayback(url, data=""):
+    """Versão antiga de uma página (data = AAAAMMDD; vazio = a mais recente)."""
+    d = _get("https://archive.org/wayback/available", params={"url": url, "timestamp": data}).json()
+    return d.get("archived_snapshots", {}).get("closest")
+
+
+def nasa_imagens(busca="moon", n=5, tipo="image"):
+    """NASA: fotos e vídeos em domínio público (tipo image ou video)."""
+    d = _get("https://images-api.nasa.gov/search", params={"q": busca, "media_type": tipo, "page_size": n}).json()
+    out = []
+    for it in d["collection"]["items"][:n]:
+        dd = it["data"][0]; lk = (it.get("links") or [{}])[0].get("href")
+        out.append({"titulo": dd.get("title"), "data": dd.get("date_created", "")[:10], "id": dd.get("nasa_id"), "preview": lk,
+                    "arquivos": it.get("href")})
+    return out
+
+
+def museu_met(busca="Brazil", n=5):
+    """Museu Metropolitano: obras e fotos em domínio público (com imagem)."""
+    ids = (_get("https://collectionapi.metmuseum.org/public/collection/v1/search", params={"q": busca, "hasImages": "true"}).json().get("objectIDs") or [])[:n * 3]
+    out = []
+    for i in ids:
+        o = _get(f"https://collectionapi.metmuseum.org/public/collection/v1/objects/{i}").json()
+        if o.get("isPublicDomain") and o.get("primaryImage"):
+            out.append({"titulo": o.get("title"), "data": o.get("objectDate"), "imagem": o.get("primaryImage"), "link": o.get("objectURL")})
+        if len(out) >= n: break
+    return out
+
+
+def art_institute(busca="landscape", n=5):
+    d = _get("https://api.artic.edu/api/v1/artworks/search", params={"q": busca, "limit": n, "fields": "id,title,date_display,image_id,is_public_domain",
+             "query[term][is_public_domain]": "true"}).json()
+    return [{"titulo": a["title"], "data": a.get("date_display"), "imagem": f"https://www.artic.edu/iiif/2/{a['image_id']}/full/1686,/0/default.jpg"} for a in d["data"] if a.get("image_id")]
+
+
+def biblioteca_congresso(busca="Brazil", n=5):
+    """Biblioteca do Congresso dos EUA: fotos e mapas históricos (conferir 'rights' de cada um)."""
+    d = _get("https://www.loc.gov/photos/", params={"q": busca, "fo": "json", "c": n}).json()
+    return [{"titulo": r.get("title"), "data": r.get("date"), "imagem": (r.get("image_url") or [None])[-1], "link": r.get("url")} for r in d.get("results", [])[:n]]
+
+
+def wikidata(busca, lang="pt", n=3):
+    d = _get("https://www.wikidata.org/w/api.php", params={"action": "wbsearchentities", "search": busca, "language": lang, "format": "json", "limit": n}).json()
+    return [{"id": x["id"], "nome": x.get("label"), "descricao": x.get("description")} for x in d.get("search", [])]
+
+
+def wikidata_sparql(consulta):
+    """Consulta livre ao Wikidata (SPARQL)."""
+    d = _get("https://query.wikidata.org/sparql", params={"query": consulta, "format": "json"}, timeout=90).json()
+    return [{k: v["value"] for k, v in b.items()} for b in d["results"]["bindings"]][:50]
+
+
+def livros_dominio_publico(busca, idioma="pt", n=5):
+    """Projeto Gutenberg (Gutendex): livros em domínio público."""
+    d = _get("https://gutendex.com/books", params={"search": busca, "languages": idioma}).json()
+    return [{"titulo": b["title"], "autor": ", ".join(a["name"] for a in b.get("authors", [])), "texto": b["formats"].get("text/plain; charset=utf-8") or b["formats"].get("text/plain; charset=us-ascii")} for b in d["results"][:n]]
+
+
+def feriados_mundo(pais="US", ano=None):
+    d = _get(f"https://date.nager.at/api/v3/PublicHolidays/{ano or datetime.date.today().year}/{pais}").json()
+    return [(x["date"], x["localName"], x["name"]) for x in d]
+
+
+def qr_code(texto, nome="qr.png", tamanho=800):
+    """Gera QR Code (PNG) em consultas/arquivos/."""
+    os.makedirs(ARQ, exist_ok=True)
+    r = _get("https://api.qrserver.com/v1/create-qr-code/", params={"size": f"{tamanho}x{tamanho}", "data": texto, "margin": 10})
+    p = os.path.join(ARQ, nome); open(p, "wb").write(r.content); return p
+
+
+def traduzir(texto, de="pt", para="en"):
+    """MyMemory: tradução grátis (cota diária pequena)."""
+    d = _get("https://api.mymemory.translated.net/get", params={"q": texto[:480], "langpair": f"{de}|{para}", "de": "alo.meuinss@gmail.com"}).json()
+    return d["responseData"]["translatedText"]
+
+
+def dicionario_ingles(palavra):
+    d = _get(f"https://api.dictionaryapi.dev/api/v2/entries/en/{palavra}").json()
+    return [{"palavra": e["word"], "fonetica": e.get("phonetic"), "sentido": e["meanings"][0]["definitions"][0]["definition"]} for e in d[:2]]
+
+
+def musicas_ccmixter(tags="instrumental", n=5):
+    """ccMixter: músicas Creative Commons (conferir licença: só 'by' ou 'by-sa', sem 'nc' se for monetizado)."""
+    d = _get("https://ccmixter.org/api/query", params={"f": "json", "tags": tags, "limit": n * 2, "sort": "rank"}).json()
+    out = []
+    for m in d:
+        lic = m.get("license_url", "")
+        arq = next((f.get("download_url") for f in m.get("files", []) if str(f.get("download_url", "")).endswith(".mp3")), None)
+        out.append({"titulo": m.get("upload_name"), "artista": m.get("user_name"), "licenca": lic, "comercial_ok": "-nc" not in lic, "mp3": arq, "pagina": m.get("file_page_url")})
+    return out[:n]
+
+
+def imagem_pollinations(prompt, nome="imagem.jpg", largura=1080, altura=1920):
+    """Plano B de imagem por IA (sem chave). Qualidade abaixo do ChatGPT/Gemini."""
+    os.makedirs(ARQ, exist_ok=True)
+    r = _get(f"https://image.pollinations.ai/prompt/{requests.utils.quote(prompt)}", params={"width": largura, "height": altura, "nologo": "true", "seed": 7}, timeout=180)
+    p = os.path.join(ARQ, nome); open(p, "wb").write(r.content); return p
+
+
+def voz_edge(texto, nome="voz.mp3", voz="pt-BR-FranciscaNeural"):
+    """Plano B de voz (Microsoft Edge, não oficial). Vozes: pt-BR-FranciscaNeural, pt-BR-AntonioNeural, en-US-JennyNeural, es-ES-ElviraNeural…"""
+    import asyncio, edge_tts
+    os.makedirs(ARQ, exist_ok=True); p = os.path.join(ARQ, nome)
+    asyncio.run(edge_tts.Communicate(texto, voz).save(p)); return p
+
+
 if __name__ == "__main__":
     f = globals()[sys.argv[1]]
     print(json.dumps(f(*sys.argv[2:]), ensure_ascii=False, indent=1, default=str))

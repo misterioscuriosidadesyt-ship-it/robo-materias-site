@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q requests
+      - run: pip install -q requests edge-tts
       - run: python3 consultas/consulta.py
       - name: Teste geral (quando o teste mudar)
         run: python3 base_mestre/radar_dados/teste_apis.py || true
