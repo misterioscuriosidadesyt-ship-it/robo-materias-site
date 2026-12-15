@@ -4,3 +4,11 @@ Ana: "esses literalmente não tenho nem que colocar o segredo no github? caso n�
 - **Querido Diário** → QUERIDO_DIARIO.md/.csv: trechos dos diários oficiais das cidades (últimos 8 dias) sobre benefício eventual, isenção de IPTU, passe livre, cartão do idoso, BPC etc. Pauta regional só complementa.
 - **Jina Reader** → dentro de videos/subir_youtube/maquina_materias.py: quando a fonte não abre, vem curta ou é PDF, o robô lê pelo r.jina.ai.
 - Roda toda segunda 7h17 (radar-dados.yml). Repositório público = minutos grátis.
+
+## 23 APIs sem cadastro instaladas (15/12/2026 00h) — Ana: "pode instalar todos"
+- Biblioteca: `apis_gratis.py` (uma função por API). Teste: `teste_apis.py` → `TESTE_APIS.md`.
+- Radar semanal extra (segunda 7h17): `RADAR_SEMANAL_EXTRA.md` = alertas de calor/frio nas capitais (Open-Meteo, só pauta), velocidade do aloinss.com e manualdoidoso (PageSpeed), o mundo falando do Brasil em inglês e espanhol (GDELT).
+- Robô de consulta (qualquer conversa do Claude): criar `consultas/pedidos/<nome>.json` = {"funcao": "ibge_municipio", "args": ["Campo Largo","PR"]} → resposta em `consultas/respostas/<nome>.json`.
+- Teste de 15/12: 17 ok (IBGE, Nominatim, BrasilAPI CEP/feriados, ViaCEP, PTAX, Frankfurter, Ipeadata, Banco Mundial, OCDE-temas, OMS, Wikipédia, Crossref, PubMed, Open-Meteo, OSV, Stack Exchange).
+- Fora do ar/cheios na hora do teste (tentam de novo sozinhos): GDELT (429), Europe PMC (lento), Open Food Facts (503), Overpass (resposta inválida).
+- Pendentes: DataJud (a chave pública do CNJ mudou — ler a atual em https://datajud-wiki.cnj.jus.br/api-publica/acesso e trocar DATAJUD_CHAVE_DIVULGADA); PageSpeed (sem chave a cota do mundo todo acaba; chave grátis PAGESPEED_KEY do Google Cloud resolve); LexML (busca SRU volta vazia — ajustar formato).
