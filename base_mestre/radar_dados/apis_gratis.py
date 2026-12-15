@@ -295,14 +295,15 @@ def google_trends(pais="BR", n=20):
     return _rss(f"https://trends.google.com/trending/rss?geo={pais}", n)
 
 
-FEEDS_OFICIAIS = {"INSS": "https://www.gov.br/inss/pt-br/assuntos/noticias/RSS",
-                  "Previdência": "https://www.gov.br/previdencia/pt-br/assuntos/noticias/RSS",
-                  "MDS": "https://www.gov.br/mds/pt-br/noticias-e-conteudos/desenvolvimento-social/noticias-desenvolvimento-social/RSS",
+# gov.br não tem RSS aberto (404 em 15/12): as notícias oficiais vêm pelo Google Notícias filtrado no site do órgão
+FEEDS_OFICIAIS = {"INSS": "site:gov.br/inss", "Previdência": "site:gov.br/previdencia", "MDS": "site:gov.br/mds",
                   "Agência Brasil": "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml"}
 
 
 def noticias_oficiais(fonte="INSS", n=10):
-    return _rss(FEEDS_OFICIAIS[fonte], n)
+    u = FEEDS_OFICIAIS[fonte]
+    if u.startswith("http"): return _rss(u, n)
+    return _rss(f"https://news.google.com/rss/search?q={requests.utils.quote(u)}+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419", n)
 
 
 def youtube_canal_rss(channel_id, n=5):
@@ -367,7 +368,7 @@ def museu_met(busca="Brazil", n=5):
 
 
 def art_institute(busca="landscape", n=5):
-    d = _get("https://api.artic.edu/api/v1/artworks/search", params={"q": busca, "limit": n, "fields": "id,title,date_display,image_id,is_public_domain",
+    d = _get("https://api.artic.edu/api/v1/artworks/search", headers={"AIC-User-Agent": "AloINSS-robo (alo.meuinss@gmail.com)"}, params={"q": busca, "limit": n, "fields": "id,title,date_display,image_id,is_public_domain",
              "query[term][is_public_domain]": "true"}).json()
     return [{"titulo": a["title"], "data": a.get("date_display"), "imagem": f"https://www.artic.edu/iiif/2/{a['image_id']}/full/1686,/0/default.jpg"} for a in d["data"] if a.get("image_id")]
 

@@ -18,7 +18,7 @@ TESTES = [("LexML", lambda: A.lexml("15.497", 3)), ("DataJud", lambda: A.datajud
           ("RSS MDS", lambda: A.noticias_oficiais("MDS", 2)), ("RSS Agência Brasil", lambda: A.noticias_oficiais("Agência Brasil", 2)),
           ("RSS canal YouTube", lambda: A.youtube_canal_rss("UC_x5XG1OV2P6uZZ5FSM9Ttw", 1)), ("Wikipédia mais lidos", lambda: A.wikipedia_mais_lidos("pt", 5)),
           ("MDS/SAGI município", lambda: A.mds_municipio(4104204)), ("dados.gov.br", lambda: A.dados_gov("INSS", 2)),
-          ("TCU acórdãos", lambda: A.tcu_acordaos(2)), ("Wayback Machine", lambda: A.wayback("gov.br/inss", "20250101")),
+          ("TCU acórdãos", lambda: A.tcu_acordaos(2)), ("Wayback Machine", lambda: A.wayback("https://www.gov.br/inss/pt-br", "20250101")),
           ("NASA imagens", lambda: A.nasa_imagens("moon", 1)), ("Museu Met", lambda: A.museu_met("Brazil", 1)),
           ("Art Institute", lambda: A.art_institute("landscape", 1)), ("Biblioteca do Congresso", lambda: A.biblioteca_congresso("Brazil", 1)),
           ("Wikidata", lambda: A.wikidata("Santos Dumont", "pt", 1)), ("Gutendex", lambda: A.livros_dominio_publico("Machado", "pt", 1)),

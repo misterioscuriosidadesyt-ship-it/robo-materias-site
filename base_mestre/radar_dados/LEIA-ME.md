@@ -18,3 +18,6 @@ Ana: "esses literalmente não tenho nem que colocar o segredo no github? caso n�
 - Arquivos gerados (QR, imagem, voz) saem em consultas/arquivos/.
 - Radar de pauta DIÁRIO 6h37 (radar-pauta.yml) → RADAR_PAUTA.md. Concorrentes: preencher CANAIS_CONCORRENTES.csv (nome;nicho;channel_id).
 - ccMixter: só usar música com licença sem "-nc" em vídeo monetizado (campo comercial_ok).
+- Teste 15/12 00h40 (22 novas): ✅ Google Notícias, Google Trends, Agência Brasil, RSS de canal do YouTube, Wikipédia mais lidos, TCU, NASA, Biblioteca do Congresso, Wikidata, Nager, QR Code, MyMemory, dicionário, ccMixter, Pollinations, edge-tts.
+  Ajustados: notícias do gov.br (não tem RSS aberto → Google Notícias filtrado no site do órgão), Art Institute (cabeçalho próprio), Wayback (endereço completo).
+  Fora: Museu Met (API respondeu 410 = desativada), dados.gov.br (agora exige cadastro/token), MDS/SAGI (não respondeu JSON — investigar), Gutendex (503 na hora).
