@@ -1,10 +1,10 @@
-# Última rodada da máquina de matérias — 18/12/2026 13:32
+# Última rodada da máquina de matérias — 19/12/2026 12:46
 
-- Pauta 40: 13º SALÁRIO DO INSS EM 2027: COMO FOI O CALENDÁRIO NOS ÚLTIMOS ANOS
+- Pauta 32: A BOMBA: JUÍZES PEDEM AUMENTO PARA OS MINISTROS DO STF — E O APOSENTADO CONTA MOEDA
 - Site: https://aloinss.com
 - **Escrita por: Gemini (grátis) / gemini-3.5-flash**
-- Tentativas: Gemini (grátis) / gemini-3.5-flash
-- Palavras: 2686
-- Rascunho 2560: https://aloinss.com/?p=2560&preview=true
-- Conferência: revisar — a palavra-chave exata "13º salário do INSS 2027" apareceu 5 vezes; use ENTRE 16 E 22 vezes (nem menos, nem mais), espalhadas de forma natural pelo texto
+- Tentativas: Gemini (grátis) / gemini-3.5-flash → Gemini (grátis) / gemini-3.5-flash
+- Palavras: 2057
+- Rascunho 2565: https://aloinss.com/?p=2565&preview=true
+- Conferência: revisar — a palavra-chave exata "aumento para ministros do stf" apareceu 20 vezes; use ENTRE 10 E 16 vezes (nem menos, nem mais), espalhadas de forma natural pelo texto
 - IA forçada no teste: não (ordem normal)
