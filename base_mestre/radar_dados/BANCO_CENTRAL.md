@@ -1,5 +1,5 @@
 # Banco Central — juros do consignado INSS e Selic
-Atualizado em 15/12/2026. Fonte: Banco Central, SGS (dados abertos).
+Atualizado em 21/12/2026. Fonte: Banco Central, SGS (dados abertos).
 
 | Série | Último mês | Valor | Mês anterior | Há 12 meses |
 |---|---|---|---|---|

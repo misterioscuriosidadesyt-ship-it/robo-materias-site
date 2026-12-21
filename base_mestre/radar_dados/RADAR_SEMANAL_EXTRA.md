@@ -1,15 +1,46 @@
-# Radar semanal extra — 15/12/2026
+# Radar semanal extra — 21/12/2026
 
 ## Calor e frio nas capitais (próximos 7 dias) — pauta de alerta para o idoso (Open-Meteo, uso não comercial)
-- 2026-12-14 — Cuiabá: **CALOR** 35.5 °C
-- 2026-12-14 — Teresina: **CALOR** 37.3 °C
-- 2026-12-15 — Cuiabá: **CALOR** 36.3 °C
-- 2026-12-15 — Teresina: **CALOR** 38.6 °C
-- 2026-12-16 — Teresina: **CALOR** 38.8 °C
-- 2026-12-17 — Teresina: **CALOR** 39.6 °C
-- 2026-12-18 — Teresina: **CALOR** 39.7 °C
-- 2026-12-19 — Teresina: **CALOR** 38.3 °C
-- 2026-12-20 — Teresina: **CALOR** 37.3 °C
+- 2026-12-21 — Cuiabá: **CALOR** 37.8 °C
+- 2026-12-21 — Teresina: **CALOR** 38.1 °C
+- 2026-12-22 — Belém: **CALOR** 35.1 °C
+- 2026-12-22 — Cuiabá: **CALOR** 38.5 °C
+- 2026-12-22 — Teresina: **CALOR** 38.4 °C
+- 2026-12-23 — Cuiabá: **CALOR** 39.8 °C
+- 2026-12-23 — Rio de Janeiro: **CALOR** 35.2 °C
+- 2026-12-23 — Teresina: **CALOR** 39.3 °C
+- 2026-12-24 — Belo Horizonte: **CALOR** 35.1 °C
+- 2026-12-24 — Campo Grande: **CALOR** 35.3 °C
+- 2026-12-24 — Cuiabá: **CALOR** 40.1 °C
+- 2026-12-24 — Florianópolis: **CALOR** 36.9 °C
+- 2026-12-24 — Goiânia: **CALOR** 35.3 °C
+- 2026-12-24 — Porto Alegre: **CALOR** 37.7 °C
+- 2026-12-24 — Rio de Janeiro: **CALOR** 37.6 °C
+- 2026-12-24 — Teresina: **CALOR** 39.6 °C
+- 2026-12-25 — Belo Horizonte: **CALOR** 35.3 °C
+- 2026-12-25 — Brasília: **CALOR** 35.1 °C
+- 2026-12-25 — Campo Grande: **CALOR** 36.3 °C
+- 2026-12-25 — Cuiabá: **CALOR** 39.5 °C
+- 2026-12-25 — Florianópolis: **CALOR** 36.1 °C
+- 2026-12-25 — Goiânia: **CALOR** 37.4 °C
+- 2026-12-25 — Rio de Janeiro: **CALOR** 35.7 °C
+- 2026-12-25 — São Paulo: **CALOR** 36.4 °C
+- 2026-12-25 — Teresina: **CALOR** 39.0 °C
+- 2026-12-26 — Belo Horizonte: **CALOR** 36.3 °C
+- 2026-12-26 — Campo Grande: **CALOR** 36.2 °C
+- 2026-12-26 — Cuiabá: **CALOR** 40.7 °C
+- 2026-12-26 — Florianópolis: **CALOR** 38.4 °C
+- 2026-12-26 — Goiânia: **CALOR** 36.6 °C
+- 2026-12-26 — Rio de Janeiro: **CALOR** 38.4 °C
+- 2026-12-26 — São Paulo: **CALOR** 35.6 °C
+- 2026-12-26 — Teresina: **CALOR** 35.8 °C
+- 2026-12-27 — Belo Horizonte: **CALOR** 35.7 °C
+- 2026-12-27 — Belém: **CALOR** 35.0 °C
+- 2026-12-27 — Brasília: **CALOR** 35.6 °C
+- 2026-12-27 — Cuiabá: **CALOR** 38.0 °C
+- 2026-12-27 — Goiânia: **CALOR** 38.4 °C
+- 2026-12-27 — Rio de Janeiro: **CALOR** 35.9 °C
+- 2026-12-27 — São Paulo: **CALOR** 36.4 °C
 
 ## Velocidade dos sites no celular (Google PageSpeed)
 - https://aloinss.com: falhou (429 Client Error: Too Many Requests for url: https://www.googleapis.com/pagespee)
@@ -17,18 +48,18 @@
 GDELT inglês falhou: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2
 
 ## O mundo falando do Brasil em espanhol (GDELT, 7 dias)
-- [Brasil abrirá ante Nueva Zelanda en el Mundial Femenil de 2027 ; éstas serán las rivales del país anfitrión](https://www.eluniversal.com.mx/deportes/brasil-abrira-ante-nueva-zelanda-en-el-mundial-femenil-de-2027-estas-seran-las-rivales-del-pais-anfitrion/) — eluniversal.com.mx
-- [Calendario COMPLETO de México en el Mundial de Brasil 2027](https://www.eluniversal.com.mx/deportes/calendario-completo-de-la-seleccion-mexicana-en-el-mundial-de-brasil-2027-conoce-fechas-sedes-y-horarios/) — eluniversal.com.mx
-- [FIFA confirma horarios y sedes de los partidos de México en el Mundial femenil](https://www.excelsior.com.mx/deportes/fifa-confirma-horarios-y-sedes-partidos-mexico-mundial-femenil) — excelsior.com.mx
-- [Cómo quedarían los bombos de la Copa Libertadores 2027 y qué puede cambiar con la final River - Central](https://www.mdzol.com/deportes/2026/12/8/como-quedarian-los-bombos-de-la-copa-libertadores-2027-y-que-puede-cambiar-con-la-final-river-central-2000750.html) — mdzol.com
-- [Umpiérrez destacó el repunte de reservas en Rocha :  Los pronósticos catastróficos de El Niño no se cumplieron  ](https://www.elpais.com.uy/informacion/sociedad/umpierrez-destaco-el-repunte-de-reservas-en-rocha-los-pronosticos-catastroficos-de-el-nino-no-se-cumplieron) — elpais.com.uy
-- [Junior Trindade abandona Bolivia entre lágrimas y en Brasil le espera una larga condena](https://eju.tv/2026/12/junior-trindade-abandona-bolivia-entre-lagrimas-y-en-brasil-le-espera-una-larga-condena/) — eju.tv
-- [Selección Colombia Femenina cerca del top 20 del Ranking FIFA : los cinco puntos que se destacan](https://www.semana.com/deportes/articulo/seleccion-colombia-femenina-cerca-del-top-20-del-ranking-fifa-los-cinco-puntos-que-se-destacan/202615/) — semana.com
-- [Emergencia en sede del ministerio de Exteriores en Brasil : arrestan a hombre que amenazó con estallar su vehículo y prenderse fuego](https://www.eltiempo.com/mundo/latinoamerica/emergencia-en-sede-del-ministerio-de-exteriores-en-brasil-arrestan-a-hombre-que-amenazo-con-prenderse-fuego-y-explotar-su-carro-3607872) — eltiempo.com
-- [Zar Anticorrupción : Nemesia Achacollo fue arrestada en Brasil con fines de extradición](https://eju.tv/2026/12/zar-anticorrupcion-nemesia-achacollo-fue-arrestada-en-brasil-con-fines-de-extradicion/) — eju.tv
-- [ ¡ Una nueva prueba , Rafa ! México enfrentará a Uruguay en partido amistoso en La Corregidora](https://www.record.com.mx/historia/mexico-enfrentara-a-uruguay-en-amistoso-en-la-corregidora-2026121301210475812) — record.com.mx
-- [Dólar 2027 : qué anticipa Wall Street para las monedas de América Latina y cuáles son los riesgos para la Argentina](https://www.ambito.com/finanzas/dolar-2027-que-anticipa-wall-street-las-monedas-america-latina-y-cuales-son-los-riesgos-la-argentina-n6353901) — ambito.com
-- [Lo más buscado en Google Argentina en 2026 : Messi , Mirtha Legrand , recitales y recetas](https://www.ambito.com/lo-mas-buscado-google-argentina-2026-messi-mirtha-legrand-recitales-y-recetas-n6354142) — ambito.com
-- [BRASIL . Menos palabras y más hechos : reclaman que gobierno de Lula envíe petróleo a Cuba](https://insurgente.org/brasil-menos-palabras-y-mas-hechos-reclaman-que-gobierno-de-lula-envie-petroleo-a-cuba/) — insurgente.org
-- [Milei suma a dos cárteles mexicanos a lista de organizaciones terroristas de Argentina – Periódico Zócalo](https://www.zocalo.com.mx/milei-suma-a-dos-carteles-mexicanos-a-lista-de-organizaciones-terroristas-de-argentina/) — zocalo.com.mx
-- [Por presunto delito en Chile : German Naranjo enfrentará nueva formalización](https://www.chilevision.cl/noticias/nacional/por-presunto-delito-en-chile-german-naranjo-enfrentara-nueva-formalizacion/) — chilevision.cl
+- [Lula da Silva critica a la FIFA por la Copa Intercontinental](https://emisorasunidas.com/deportes/2026/12/20/lula-da-silva-critica-a-la-fifa-por-el-formato-de-la-copa-intercontinental/) — emisorasunidas.com
+- [Brasil fue el único país que no firmó la declaración final del G20 :  Pomposo , pero inoperante  ](https://www.perfil.com/politica/brasil-fue-el-unico-pais-que-no-firmo-la-declaracion-final-del-g20-pomposo-pero-inoperante-aGxnR2p7jkRR) — perfil.com
+- [Lula llama a crear un  bloque fuerte  en Suramérica](https://elnacional.com.do/mundo/lula-llama-crear-bloque-fuerte-suramerica_589305.html) — elnacional.com.do
+- [Diego Guelar criticó el conflicto entre Javier Milei y Lula :  Es una estupidez  ](https://elintransigente.com/2026/12/15/diego-guelar-critico-conflicto-javier-milei-lula-es-estupidez/) — elintransigente.com
+- [En auto a Brasil : cómo está el puente Paso de los Libres - Uruguaiana de cara al verano 2027](https://www.ellitoral.com/informacion-general/pasodeloslibres-uruguaiana-brasil-dnit-corrientes-riograndedosul-argentina-florianopolis-auto-viaje-rutas-puente_0_mSggbgGS6v.html) — ellitoral.com
+- [Oficial : Brasil anuncia su apoyo a Infantino](https://www.mundodeportivo.com/futbol/internacional/20261216/1004263966/oficial-brasil-anuncia-apoyo-infantino.html) — mundodeportivo.com
+- [La tensión con Brasil podría costar 4 . 000 millones de dólares - Diario Hoy En la noticia](https://diariohoy.net/politica/la-tension-con-brasil-podria-costar-4000-millones-de-dolares-291316) — diariohoy.net
+- [Histórico cambio en Brasil : entró en vigencia la ley que elimina la jornada laboral de seis días](https://www.perfil.com/internacional/brasil-elimino-la-jornada-laboral-de-seis-dias-que-cambia-con-el-esquema-5x2-de-42-horas-axlgR3P8sJVj) — perfil.com
+- [Familia Mestre exige  reparación y respeto por la memoria de Nancy  tras pedido de asesino Jaime Saade para salir 72 horas](https://www.elcolombiano.com/colombia/jaime-saade-la-familia-de-nancy-mestre-pide-justicia-y-verdad-LJ44900586) — elcolombiano.com
+- [Brasil inicia un acuerdo con Canadá](http://www.laarena.com.ar/el-mundo/brasil-inicia-un-acuerdo-con-canada-202612160250) — laarena.com.ar
+- [Río de Janeiro : cuánto pagarán los chilenos por la tasa turística](https://www.elmostrador.cl/revista-jengibre/viajes/2026/12/15/rio-de-janeiro-aprueba-tasa-turistica-cuanto-deberan-pagar-los-chilenos-que-viajen-a-brasil/) — elmostrador.cl
+- [Lula invitó a Cristina y Máximo Kirchner a su ceremonia de asunción](https://www.noticiasnet.com.ar/noticias/2026/12/15/239713-lula-invito-a-cristina-y-maximo-kirchner-a-su-ceremonia-de-asuncion) — noticiasnet.com.ar
+- [Del G7 al G20 : la rebelión de la geografía económica mundial](https://www.lapoliticaonline.com:443/sabino-vaca-narvaja/del-g7-al-g20-la-rebelion-de-la-geografia-economica-mundial/) — lapoliticaonline.com
+- [La FIFA ya vendió un millón de entradas para el Mundial femenino Brasil 2027](https://www.eldictamen.mx/la-fifa-ya-vendio-un-millon-de-entradas-para-el-mundial-femenino-brasil-2027/) — eldictamen.mx
+- [Boca superó a River en el ranking CONMEBOL y quedó entre los tres mejores de Sudamérica](https://www.ellitoral.com/deportes/bocajuniors-conmebol-palmeiras-riverplate-copasudamericana-flamengo-ranking-copalibertadores-estudiantesdelaplata-independiente-lanus-racing_0_lwPNOlBW4U.html) — ellitoral.com
