@@ -1,0 +1,19 @@
+name: Agenda do site
+# Empurrar o branch agenda/<nome> confere ou programa as matérias de agenda/<nome>.json
+on:
+  push:
+    branches: ["agenda/**"]
+permissions:
+  contents: read
+jobs:
+  agenda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - env:
+          WP_ALOINSS_USUARIO: "${{ secrets.WP_ALOINSS_USUARIO }}"
+          WP_ALOINSS_SENHA: "${{ secrets.WP_ALOINSS_SENHA }}"
+          NOME: "${{ github.ref_name }}"
+        run: python3 videos/subir_youtube/agenda_site.py "${NOME}.json"
