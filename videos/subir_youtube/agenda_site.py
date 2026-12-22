@@ -22,18 +22,20 @@ for i, d in sorted(quando.items(), key=lambda k: k[1]):
     if p["status"] != "draft": prob.append("status " + p["status"])
     if not p.get("featured_media"): prob.append("sem capa")
     if not p["title"]["raw"] or len(c) < 5000: prob.append("texto curto")
-    avisos = []
+    avisos = []; n = 0
     for l in sorted(set(re.findall(r'href=["\'](?:https?://aloinss\.com)?/([a-z0-9\-/]+?)/?["\'#?]', c))):
         s = l.split("/")[-1]; x = tudo.get(s)
         if l.startswith(("wp-", "category")): continue
+        n += 1
         if not x: prob.append("link sem página: " + l)
         elif x["status"] == "draft" and x["id"] not in quando: prob.append("link para rascunho: " + l)
         elif x["status"] != "publish" and quando.get(x["id"], x["date"]) > d: avisos.append(f"{l} só em {quando.get(x['id'], x['date'])[:10]}")
     st = p["status"]
+    if n < 2: prob.append(f"só {n} links internos achados")
     if ag["modo"] == "programar" and not prob:
         r = requests.post(f"{WP}/wp/v2/posts/{i}", auth=auth, timeout=90, json={"status": "future", "date": d}); q = r.json()
         st = f"{q.get('status')} {q.get('date')}"
         if q.get("status") != "future": prob.append("não programou: " + r.text[:150])
     falhas += bool(prob)
-    print(f"AGENDA {i} | {d[:16]} | {p['title']['raw'][:60]} | {st} | problemas: {prob} | avisos: {avisos}")
+    print(f"AGENDA {i} | {d[:16]} | {p['title']['raw'][:60]} | {st} | problemas: {prob} | links: {n} | avisos: {avisos}")
 print("AGENDA total", len(quando), "com problema", falhas)
