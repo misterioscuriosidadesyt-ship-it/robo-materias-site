@@ -12,3 +12,8 @@ Nenhuma matéria é publicada sem revisão. As senhas ficam nos segredos do GitH
 - Testar 1 matéria com uma IA só: criar o branch `maquina/pauta-<id>-groq` (ou `-gemini`, `-openrouter`, `-mistral`), ou escolher a IA no campo "ia" do Run workflow.
 - Conferir os segredos sem escrever nada e sem gastar cota: criar o branch `maquina/conferir`. Resultado em `base_mestre/sites/aloinss_materias_prontas/_logs/ULTIMA_EXECUCAO.md`.
 - Notícia com mais de 1.400 palavras (guia: 2.500) volta para reescrever, até 3 tentativas.
+
+## Série "Alô INSS hoje" (Ana, 22/12/2026)
+- Pelo menos 2 matérias por semana (terça e quinta) com "Alô INSS" ou "Alô INSS hoje" no título, porque o público pesquisa esses termos (Search Console, 21/09 a 20/12: "alô inss" 143 aparições, "alô inss hoje" 114).
+- Na fila, a coluna `video_id` recebe `série Alô INSS hoje AAAA-MM-DD`; a máquina só escreve a partir dessa data.
+- Cada matéria com assunto e palavra-chave próprios, para uma não disputar a busca com a outra. Assunto que já tem página: atualizar a página, não criar outra.
