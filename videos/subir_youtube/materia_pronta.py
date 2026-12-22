@@ -139,6 +139,17 @@ def main(pasta):
     p = r.json()
     meta = {"rank_math_focus_keyword": kw, "rank_math_title": j["titulo_seo"] + " %sep% %sitename%", "rank_math_description": j["descricao"]}
     rm = requests.post(f"{M.WP}/rankmath/v1/updateMeta", json={"objectID": p["id"], "objectType": "post", "meta": meta}, auth=auth, timeout=60)
+    for de in j.get("redireciona_de", []):           # 22/12 (Ana): página repetida passa a levar para esta (301, Rank Math)
+        v = requests.get(f"{M.WP}/wp/v2/posts/{de}", auth=auth, timeout=60).json()
+        rd = requests.post(f"{M.WP}/rankmath/v1/updateRedirection", auth=auth, timeout=60, json={
+            "objectID": de, "objectType": "post", "hasRedirect": True, "redirectionID": "", "redirectionUrl": p["link"],
+            "redirectionSources": v["link"], "redirectionType": "301"})
+        ck = requests.get(v["link"], allow_redirects=False, timeout=60)
+        print("Redirecionamento:", v["link"], rd.status_code, rd.text[:200], "| conferência:", ck.status_code, ck.headers.get("Location"))
+    if j.get("descarta_rascunho"):                   # rascunho de aprovação já aproveitado: lixeira, e só se ainda for rascunho
+        rr = requests.get(f"{M.WP}/wp/v2/posts/{j['descarta_rascunho']}", params={"context": "edit"}, auth=auth, timeout=60).json()
+        if rr.get("status") == "draft":
+            print("Rascunho para a lixeira:", requests.delete(f"{M.WP}/wp/v2/posts/{rr['id']}", auth=auth, timeout=60).status_code)
     rend = requests.get(f"{M.WP}/wp/v2/posts/{p['id']}", params={"context": "edit"}, auth=auth, timeout=60).json()["content"]["rendered"]
     import re as _re
     scripts = _re.findall(r"<script>(.*?)</script>", rend, _re.S)
