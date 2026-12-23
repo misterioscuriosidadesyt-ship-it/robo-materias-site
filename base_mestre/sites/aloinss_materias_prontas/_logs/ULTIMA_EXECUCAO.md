@@ -1,10 +1,10 @@
-# Última rodada da máquina de matérias — 22/12/2026 14:44
+# Última rodada da máquina de matérias — 23/12/2026 14:36
 
-- Pauta 33: COMPROU PRESENTE? O QUE A LOJA É OBRIGADA A TROCAR
+- Pauta 34: CÂMARA: PROJETO QUER PROTEGER O IDOSO DAS OFERTAS ABUSIVAS DE EMPRÉSTIMO
 - Site: https://aloinss.com
 - **Escrita por: Gemini (grátis) / gemini-3.5-flash**
-- Tentativas: Gemini (grátis) / gemini-3.5-flash-lite → Gemini (grátis) / gemini-3.5-flash
-- Palavras: 1836
-- Rascunho 2704: https://aloinss.com/?p=2704&preview=true
-- Conferência: revisar — a palavra-chave exata "troca de presente" apareceu 16 vezes; use ENTRE 8 E 14 vezes (nem menos, nem mais), espalhadas de forma natural pelo texto
+- Tentativas: Gemini (grátis) / gemini-3.5-flash → Gemini (grátis) / gemini-3.5-flash
+- Palavras: 2266
+- Rascunho 2855: https://aloinss.com/?p=2855&preview=true
+- Conferência: tudo certo
 - IA forçada no teste: não (ordem normal)
