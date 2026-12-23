@@ -24,9 +24,15 @@ def main(pasta):
     if C.HBAR_V2 not in j.get("estilo", ""):
         j["estilo"] = j.get("estilo", "").replace("</style>", C.HBAR_V2 + "</style>", 1) if "</style>" in j.get("estilo", "") else j.get("estilo", "") + f"<style>{C.HBAR_V2}</style>"
     j.setdefault("topo", C.TOPO)                   # 07/12: barra fixa + "Nesta página" + A−/A+/Ouvir
-    usuario, senha = os.environ.get("WP_ALOINSS_USUARIO", "").strip(), os.environ.get("WP_ALOINSS_SENHA", "").strip()
+    manual = j.get("site") == "manualdoidoso"      # 22/12 (Ana): matéria pronta também no Manual do Idoso
+    if manual:
+        M.WP = "https://manualdoidoso.com.br/wp-json"
+    casa, nome_site = M.WP.split("/wp-json")[0], "Manual do Idoso" if manual or "manualdoidoso" in M.WP else "Alô INSS"
+    selo = ("MANUAL ", "DO IDOSO") if manual else ("ALÔ ", "INSS")
+    seg = "WP_MANUAL" if manual else "WP_ALOINSS"
+    usuario, senha = os.environ.get(seg + "_USUARIO", "").strip(), os.environ.get(seg + "_SENHA", "").strip()
     if not usuario or not senha:
-        M.aviso("faltam os segredos WP_ALOINSS_USUARIO e WP_ALOINSS_SENHA")
+        M.aviso(f"faltam os segredos {seg}_USUARIO e {seg}_SENHA")
     auth = (usuario, senha)
     kw, slug = j["palavra_chave"], j["slug"]
     cat = requests.get(f"{M.WP}/wp/v2/categories", params={"slug": j.get("categoria", "noticias-do-inss")}, auth=auth, timeout=60).json()
@@ -52,7 +58,7 @@ def main(pasta):
     if c.get("foto"):                               # 07/12: capa v2 = foto real do banco + letra das thumbs
         dest = c.get("destaque_v2") or (str(c.get("destaque", "")) + " " + str(c.get("destaque2", ""))).strip()
         img = None if capa_antiga else capa2(os.path.join(FOTOS_CAPA, c["foto"]), c["categoria"], c["linha1"], c["linha2"], dest,
-                                             saida=os.path.join(pasta, "capa.jpg"))
+                                             saida=os.path.join(pasta, "capa.jpg"), marca=selo)
     else:
       img = None if capa_antiga else capa(fundo, c["categoria"], c["linha1"], c["linha2"], c.get("frase", ""), c.get("destaque", ""),
                c.get("destaque2", ""), c.get("rodape", ""), saida=os.path.join(pasta, "capa.jpg"))
@@ -76,7 +82,7 @@ def main(pasta):
             if antigas:
                 antigas.pop(0)
             itens = s.get("card_itens") or [""]
-            dados = capa2(os.path.join(FOTOS_CAPA, s["foto"]), "", (s.get("card") or s["h2"]).upper(), itens[0].upper(), "", W2=1200, H2=675)
+            dados = capa2(os.path.join(FOTOS_CAPA, s["foto"]), "", (s.get("card") or s["h2"]).upper(), itens[0].upper(), "", W2=1200, H2=675, marca=selo)
             open(os.path.join(pasta, f"card_{i + 1}.jpg"), "wb").write(dados)
             mm = M.sobe_midia(auth, dados, f"{slug}-foto-{len(figs) + 1}.jpg", alt, s.get("card") or s["h2"])
         elif antigas:
@@ -106,17 +112,17 @@ def main(pasta):
         partes.append(htm)
     if j.get("simulador", True):                   # 07/12 (Ana): simulador de consignado em toda matéria ("usar e abusar")
         bpc = any(w in M._norm(kw + " " + j["titulo"]) for w in ("bpc", "loas"))
-        partes.append("<h2 data-menu=\"No seu bolso\">No seu bolso: quanto você consegue no consignado?</h2><p>Já que o assunto é o seu benefício, vale saber quanto ele "
-                      "permite pegar com segurança. Mexa nos valores abaixo: a conta é feita aqui na página, sem pedir CPF nem senha.</p>"
+        partes.append("<h2 data-menu=\"No seu bolso\">No seu bolso: quanto você consegue no consignado?</h2><p>" + j.get("simulador_intro", "Já que o assunto é o seu benefício, vale saber quanto ele "
+                      "permite pegar com segurança.") + " Mexa nos valores abaixo: a conta é feita aqui na página, sem pedir CPF nem senha.</p>"
                       + C.simulador(j.get("simulacao_url", "https://manualdoidoso.com.br/simule-agora/"), "", 1621, bpc))
     if j.get("faq"):
         partes.append(C.faq(j["faq"], "Dúvidas sobre " + kw, H.escape))   # 07/12 16h47 (Ana): fechadas, abre no +
-    fontes = j.get("fontes", []) + [{"nome": "Portal oficial do INSS (gov.br)", "url": "https://www.gov.br/inss/pt-br"}]
+    fontes = j.get("fontes", []) + ([{"nome": "Portal oficial do INSS (gov.br)", "url": "https://www.gov.br/inss/pt-br"}] if j.get("fonte_inss", True) else [])
     partes.append("<p><strong>Fontes:</strong> " + " · ".join(
         f'<a href="{f["url"]}" target="_blank" rel="noopener">{H.escape(f["nome"])}</a>' for f in fontes) + "</p>")
     lt = [f'<li><a href="{x["u"]}">{H.escape(x["t"])}</a></li>' for x in j.get("relacionadas", [])] or (M.leia_tambem(auth, cat_id, kw) if cat_id else [])
     if lt:
-        partes.append("<h3>Leia também no Alô INSS</h3><ul>" + "".join(lt) + "</ul>")
+        partes.append(f"<h3>Leia também no {nome_site}</h3><ul>" + "".join(lt) + "</ul>")
     if j.get("cta"):
         partes.append(j["cta"]); desc = ""
     else:
@@ -160,8 +166,8 @@ def main(pasta):
     n, pal = M.conta_kw(j)
     print(f"Matéria pronta: Rank Math {'ok' if rm.status_code == 200 else 'FALHOU ' + str(rm.status_code)} | '{kw}' {n}x em {pal} palavras"
           f" | imagens {len(figs) + bool(capa_id)}")
-    print("Matéria pronta: id", p["id"], p.get("status"), f"preview: https://aloinss.com/?p={p['id']}&preview=true",
-          f"| editar: https://aloinss.com/wp-admin/post.php?post={p['id']}&action=edit")
+    print("Matéria pronta: id", p["id"], p.get("status"), f"preview: {casa}/?p={p['id']}&preview=true",
+          f"| editar: {casa}/wp-admin/post.php?post={p['id']}&action=edit")
     return p["id"]
 
 

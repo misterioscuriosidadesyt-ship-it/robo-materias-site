@@ -28,7 +28,7 @@ for i, d in sorted(quando.items(), key=lambda k: k[1]):
     if not p.get("featured_media"): prob.append("sem capa")
     if not p["title"]["raw"] or len(c) < 5000: prob.append("texto curto")
     avisos = []; n = 0
-    for l in sorted(set(re.findall(r'href=["\'](?:https?://aloinss\.com)?/([a-z0-9\-/]+?)/?["\'#?]', c))):
+    for l in sorted(set(re.findall(r'href=["\'](?:https?://' + re.escape(DOM) + r')?/([a-z0-9\-/]+?)/?["\'#?]', c))):
         s = l.split("/")[-1]; x = tudo.get(s)
         if l.startswith(("wp-", "category")): continue
         n += 1

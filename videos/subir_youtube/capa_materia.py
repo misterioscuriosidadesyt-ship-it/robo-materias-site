@@ -211,7 +211,7 @@ def _faixa_rasgada(base, caixa, cor=(200, 22, 30)):
     base.alpha_composite(camada.filter(ImageFilter.GaussianBlur(0.8)))
 
 
-def capa2(foto, categoria, linha1, linha2, destaque="", saida=None, W2=1672, H2=941):
+def capa2(foto, categoria, linha1, linha2, destaque="", saida=None, W2=1672, H2=941, marca=("ALÔ ", "INSS")):
     im = Image.open(foto).convert("RGB")
     esc = max(W2 / im.width, H2 / im.height)
     im = im.resize((int(im.width * esc) + 1, int(im.height * esc) + 1), Image.LANCZOS)
@@ -229,13 +229,13 @@ def capa2(foto, categoria, linha1, linha2, destaque="", saida=None, W2=1672, H2=
     d = ImageDraw.Draw(base)
     # selo ALÔ INSS (topo direito) e etiqueta (topo esquerdo)
     fs = f(58)
-    wa, wi = d.textlength("ALÔ ", font=fs), d.textlength("INSS", font=fs)
+    wa, wi = d.textlength(marca[0], font=fs), d.textlength(marca[1], font=fs)
     cx = (W2 - 60 - wa - wi - 52, 44, W2 - 60, 140)
     sombra(base, cx, 24, alfa=110)
     d = ImageDraw.Draw(base)
     d.rounded_rectangle(cx, 24, fill=AM, outline=PR, width=4)
-    d.text((cx[0] + 26, 58), "ALÔ ", font=fs, fill=PR)
-    d.text((cx[0] + 26 + wa, 58), "INSS", font=fs, fill=VM)
+    d.text((cx[0] + 26, 58), marca[0], font=fs, fill=PR)
+    d.text((cx[0] + 26 + wa, 58), marca[1], font=fs, fill=VM)
     if categoria:
         ft = fi(42)
         w = d.textlength(categoria, font=ft)
