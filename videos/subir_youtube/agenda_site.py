@@ -3,9 +3,14 @@ Lê agenda/<nome>.json = {"modo": "conferir"|"programar", "posts": [{"id": 2624,
 Conferir: capa, SEO, rascunho e links internos (se a página existe, está no ar ou programada para antes).
 Programar: só rascunho sem problema vira "agendado"; nunca mexe em matéria já publicada ou já programada."""
 import json, os, re, sys, requests
-WP = "https://aloinss.com/wp-json"
-auth = (os.environ["WP_ALOINSS_USUARIO"].strip(), os.environ["WP_ALOINSS_SENHA"].strip())
-ag = json.load(open(sys.argv[1], encoding="utf-8")); quando = {p["id"]: p["data"] for p in ag["posts"]}
+ag = json.load(open(sys.argv[1], encoding="utf-8")); quando = {p["id"]: p["data"] for p in ag.get("posts", [])}
+MANUAL = ag.get("site") == "manualdoidoso"; DOM = "manualdoidoso.com.br" if MANUAL else "aloinss.com"; S = "WP_MANUAL" if MANUAL else "WP_ALOINSS"
+WP = f"https://{DOM}/wp-json"; auth = (os.environ[S + "_USUARIO"].strip(), os.environ[S + "_SENHA"].strip())
+if ag["modo"] == "listar":                      # só leitura: rascunhos e programadas
+    for st in ("draft", "future"):
+        for x in requests.get(f"{WP}/wp/v2/posts", auth=auth, timeout=90, params={"per_page": 100, "status": st, "context": "edit", "_fields": "id,slug,status,date,title"}).json():
+            print("AGENDA", st, x["id"], x["date"][:16], x["slug"], "|", x["title"]["raw"][:90])
+    sys.exit()
 tudo = {}
 for tipo in ("posts", "pages"):
     pg = 1

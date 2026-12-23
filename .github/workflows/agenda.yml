@@ -15,5 +15,7 @@ jobs:
       - env:
           WP_ALOINSS_USUARIO: "${{ secrets.WP_ALOINSS_USUARIO }}"
           WP_ALOINSS_SENHA: "${{ secrets.WP_ALOINSS_SENHA }}"
+          WP_MANUAL_USUARIO: "${{ secrets.WP_MANUAL_USUARIO }}"
+          WP_MANUAL_SENHA: "${{ secrets.WP_MANUAL_SENHA }}"
           NOME: "${{ github.ref_name }}"
         run: python3 videos/subir_youtube/agenda_site.py "${NOME}.json"
