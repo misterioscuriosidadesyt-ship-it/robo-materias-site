@@ -16,8 +16,35 @@ COMPONENTES = "base_mestre/sites/aloinss_materias_prontas/_componentes/COMPONENT
 DESC_BASE = "videos/subir_youtube/DESCRICAO_BASE_ALO_INSS_original_da_Ana.txt"
 
 
+def lote_html(pasta, lote):
+    """28/12/2026: matérias já montadas em HTML (gerador local). Só cria RASCUNHO, com capa e Rank Math. Não publica nem altera página no ar."""
+    for j in lote:
+        manual = j["site"] == "manualdoidoso"
+        M.WP = "https://manualdoidoso.com.br/wp-json" if manual else "https://aloinss.com/wp-json"
+        seg = "WP_MANUAL" if manual else "WP_ALOINSS"
+        auth = (os.environ.get(seg + "_USUARIO", "").strip(), os.environ.get(seg + "_SENHA", "").strip())
+        ja = requests.get(f"{M.WP}/wp/v2/posts", params={"slug": j["slug"], "status": "draft,publish,future", "context": "edit"}, auth=auth, timeout=60).json()
+        if isinstance(ja, list) and ja:
+            print("JÁ EXISTE:", j["slug"], ja[0]["id"], ja[0]["status"]); continue
+        m = M.sobe_midia(auth, open(os.path.join(pasta, j["slug"] + "-capa.jpg"), "rb").read(), j["slug"] + "-capa.jpg", M.alt_capa(j["titulo"]), j["titulo"])
+        d = {"title": j["titulo"], "slug": j["slug"], "status": "draft", "excerpt": j["descricao"], "categories": j["categorias"],
+             "content": open(os.path.join(pasta, j["slug"] + ".html"), encoding="utf-8").read()}
+        if m:
+            d["featured_media"] = m["id"]
+        r = requests.post(f"{M.WP}/wp/v2/posts", json=d, auth=auth, timeout=120)
+        if r.status_code not in (200, 201):
+            print("RECUSOU", j["slug"], r.status_code, r.text[:200]); continue
+        p = r.json()
+        rm = requests.post(f"{M.WP}/rankmath/v1/updateMeta", json={"objectID": p["id"], "objectType": "post", "meta": {
+            "rank_math_focus_keyword": j["kw"], "rank_math_title": j["seo"] + " %sep% %sitename%", "rank_math_description": j["descricao"]}}, auth=auth, timeout=60)
+        v = requests.get(f"{M.WP}/wp/v2/posts/{p['id']}", params={"context": "edit"}, auth=auth, timeout=60).json()
+        print("RASCUNHO", j["slug"], p["id"], p["status"], "capa", v.get("featured_media"), "rankmath", rm.status_code, "bytes iguais", v["content"]["raw"].strip() == d["content"].strip(), len(v["content"]["raw"]))
+
+
 def main(pasta):
     j = json.load(open(os.path.join(pasta, "materia.json"), encoding="utf-8"))
+    if j.get("lote_html"):
+        return lote_html(pasta, j["lote_html"])
     if os.path.exists(COMPONENTES):                 # componentes reutilizáveis (A−/A+/Ouvir, estilos) quando a matéria não traz os seus
         comp = json.load(open(COMPONENTES, encoding="utf-8"))
         j.setdefault("estilo", comp["estilo"])
