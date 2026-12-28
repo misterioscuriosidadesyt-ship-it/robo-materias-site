@@ -12,6 +12,7 @@ codigo;serie;unidade;data;valor
 25468;Juros do consignado INSS (aposentados e pensionistas);% ao mês;01/08/2026;1.82
 25468;Juros do consignado INSS (aposentados e pensionistas);% ao mês;01/09/2026;1.76
 25468;Juros do consignado INSS (aposentados e pensionistas);% ao mês;01/10/2026;1.76
+25468;Juros do consignado INSS (aposentados e pensionistas);% ao mês;01/11/2026;1.80
 20746;Juros do consignado INSS (aposentados e pensionistas);% ao ano;01/10/2025;23.83
 20746;Juros do consignado INSS (aposentados e pensionistas);% ao ano;01/11/2025;23.84
 20746;Juros do consignado INSS (aposentados e pensionistas);% ao ano;01/12/2025;23.87
@@ -25,6 +26,7 @@ codigo;serie;unidade;data;valor
 20746;Juros do consignado INSS (aposentados e pensionistas);% ao ano;01/08/2026;24.11
 20746;Juros do consignado INSS (aposentados e pensionistas);% ao ano;01/09/2026;23.23
 20746;Juros do consignado INSS (aposentados e pensionistas);% ao ano;01/10/2026;23.31
+20746;Juros do consignado INSS (aposentados e pensionistas);% ao ano;01/11/2026;23.82
 25469;Juros do consignado (total);% ao mês;01/10/2025;2.02
 25469;Juros do consignado (total);% ao mês;01/11/2025;2.01
 25469;Juros do consignado (total);% ao mês;01/12/2025;2.02
@@ -38,6 +40,7 @@ codigo;serie;unidade;data;valor
 25469;Juros do consignado (total);% ao mês;01/08/2026;2.14
 25469;Juros do consignado (total);% ao mês;01/09/2026;2.12
 25469;Juros do consignado (total);% ao mês;01/10/2026;2.10
+25469;Juros do consignado (total);% ao mês;01/11/2026;2.13
 25466;Juros do consignado de trabalhador do setor privado;% ao mês;01/10/2025;3.94
 25466;Juros do consignado de trabalhador do setor privado;% ao mês;01/11/2025;3.84
 25466;Juros do consignado de trabalhador do setor privado;% ao mês;01/12/2025;3.79
@@ -51,6 +54,7 @@ codigo;serie;unidade;data;valor
 25466;Juros do consignado de trabalhador do setor privado;% ao mês;01/08/2026;3.78
 25466;Juros do consignado de trabalhador do setor privado;% ao mês;01/09/2026;3.75
 25466;Juros do consignado de trabalhador do setor privado;% ao mês;01/10/2026;3.72
+25466;Juros do consignado de trabalhador do setor privado;% ao mês;01/11/2026;3.71
 432;Selic (meta);% ao ano;31/10/2025;15.00
 432;Selic (meta);% ao ano;30/11/2025;15.00
 432;Selic (meta);% ao ano;31/12/2025;15.00

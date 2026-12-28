@@ -1,46 +1,30 @@
-# Radar semanal extra — 21/12/2026
+# Radar semanal extra — 28/12/2026
 
 ## Calor e frio nas capitais (próximos 7 dias) — pauta de alerta para o idoso (Open-Meteo, uso não comercial)
-- 2026-12-21 — Cuiabá: **CALOR** 37.8 °C
-- 2026-12-21 — Teresina: **CALOR** 38.1 °C
-- 2026-12-22 — Belém: **CALOR** 35.1 °C
-- 2026-12-22 — Cuiabá: **CALOR** 38.5 °C
-- 2026-12-22 — Teresina: **CALOR** 38.4 °C
-- 2026-12-23 — Cuiabá: **CALOR** 39.8 °C
-- 2026-12-23 — Rio de Janeiro: **CALOR** 35.2 °C
-- 2026-12-23 — Teresina: **CALOR** 39.3 °C
-- 2026-12-24 — Belo Horizonte: **CALOR** 35.1 °C
-- 2026-12-24 — Campo Grande: **CALOR** 35.3 °C
-- 2026-12-24 — Cuiabá: **CALOR** 40.1 °C
-- 2026-12-24 — Florianópolis: **CALOR** 36.9 °C
-- 2026-12-24 — Goiânia: **CALOR** 35.3 °C
-- 2026-12-24 — Porto Alegre: **CALOR** 37.7 °C
-- 2026-12-24 — Rio de Janeiro: **CALOR** 37.6 °C
-- 2026-12-24 — Teresina: **CALOR** 39.6 °C
-- 2026-12-25 — Belo Horizonte: **CALOR** 35.3 °C
-- 2026-12-25 — Brasília: **CALOR** 35.1 °C
-- 2026-12-25 — Campo Grande: **CALOR** 36.3 °C
-- 2026-12-25 — Cuiabá: **CALOR** 39.5 °C
-- 2026-12-25 — Florianópolis: **CALOR** 36.1 °C
-- 2026-12-25 — Goiânia: **CALOR** 37.4 °C
-- 2026-12-25 — Rio de Janeiro: **CALOR** 35.7 °C
-- 2026-12-25 — São Paulo: **CALOR** 36.4 °C
-- 2026-12-25 — Teresina: **CALOR** 39.0 °C
-- 2026-12-26 — Belo Horizonte: **CALOR** 36.3 °C
-- 2026-12-26 — Campo Grande: **CALOR** 36.2 °C
-- 2026-12-26 — Cuiabá: **CALOR** 40.7 °C
-- 2026-12-26 — Florianópolis: **CALOR** 38.4 °C
-- 2026-12-26 — Goiânia: **CALOR** 36.6 °C
-- 2026-12-26 — Rio de Janeiro: **CALOR** 38.4 °C
-- 2026-12-26 — São Paulo: **CALOR** 35.6 °C
-- 2026-12-26 — Teresina: **CALOR** 35.8 °C
-- 2026-12-27 — Belo Horizonte: **CALOR** 35.7 °C
-- 2026-12-27 — Belém: **CALOR** 35.0 °C
-- 2026-12-27 — Brasília: **CALOR** 35.6 °C
-- 2026-12-27 — Cuiabá: **CALOR** 38.0 °C
-- 2026-12-27 — Goiânia: **CALOR** 38.4 °C
-- 2026-12-27 — Rio de Janeiro: **CALOR** 35.9 °C
-- 2026-12-27 — São Paulo: **CALOR** 36.4 °C
+- 2026-12-28 — Teresina: **CALOR** 37.1 °C
+- 2026-12-29 — Cuiabá: **CALOR** 35.4 °C
+- 2026-12-29 — Goiânia: **CALOR** 35.0 °C
+- 2026-12-29 — São Paulo: **CALOR** 36.3 °C
+- 2026-12-29 — Teresina: **CALOR** 38.7 °C
+- 2026-12-30 — Campo Grande: **CALOR** 36.7 °C
+- 2026-12-30 — Cuiabá: **CALOR** 37.2 °C
+- 2026-12-30 — Goiânia: **CALOR** 35.7 °C
+- 2026-12-30 — Porto Alegre: **CALOR** 35.8 °C
+- 2026-12-30 — São Paulo: **CALOR** 36.4 °C
+- 2026-12-30 — Teresina: **CALOR** 39.4 °C
+- 2026-12-31 — Campo Grande: **CALOR** 36.5 °C
+- 2026-12-31 — Cuiabá: **CALOR** 39.1 °C
+- 2026-12-31 — Rio de Janeiro: **CALOR** 38.5 °C
+- 2026-12-31 — São Paulo: **CALOR** 38.8 °C
+- 2026-12-31 — Teresina: **CALOR** 36.4 °C
+- 2027-01-01 — Campo Grande: **CALOR** 35.4 °C
+- 2027-01-01 — Cuiabá: **CALOR** 38.2 °C
+- 2027-01-01 — Goiânia: **CALOR** 35.5 °C
+- 2027-01-01 — São Paulo: **CALOR** 35.9 °C
+- 2027-01-01 — Teresina: **CALOR** 37.6 °C
+- 2027-01-02 — Goiânia: **CALOR** 36.0 °C
+- 2027-01-02 — São Paulo: **CALOR** 35.2 °C
+- 2027-01-02 — Teresina: **CALOR** 36.7 °C
 
 ## Velocidade dos sites no celular (Google PageSpeed)
 - https://aloinss.com: falhou (429 Client Error: Too Many Requests for url: https://www.googleapis.com/pagespee)
@@ -48,18 +32,18 @@
 GDELT inglês falhou: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2
 
 ## O mundo falando do Brasil em espanhol (GDELT, 7 dias)
-- [Lula da Silva critica a la FIFA por la Copa Intercontinental](https://emisorasunidas.com/deportes/2026/12/20/lula-da-silva-critica-a-la-fifa-por-el-formato-de-la-copa-intercontinental/) — emisorasunidas.com
-- [Brasil fue el único país que no firmó la declaración final del G20 :  Pomposo , pero inoperante  ](https://www.perfil.com/politica/brasil-fue-el-unico-pais-que-no-firmo-la-declaracion-final-del-g20-pomposo-pero-inoperante-aGxnR2p7jkRR) — perfil.com
-- [Lula llama a crear un  bloque fuerte  en Suramérica](https://elnacional.com.do/mundo/lula-llama-crear-bloque-fuerte-suramerica_589305.html) — elnacional.com.do
-- [Diego Guelar criticó el conflicto entre Javier Milei y Lula :  Es una estupidez  ](https://elintransigente.com/2026/12/15/diego-guelar-critico-conflicto-javier-milei-lula-es-estupidez/) — elintransigente.com
-- [En auto a Brasil : cómo está el puente Paso de los Libres - Uruguaiana de cara al verano 2027](https://www.ellitoral.com/informacion-general/pasodeloslibres-uruguaiana-brasil-dnit-corrientes-riograndedosul-argentina-florianopolis-auto-viaje-rutas-puente_0_mSggbgGS6v.html) — ellitoral.com
-- [Oficial : Brasil anuncia su apoyo a Infantino](https://www.mundodeportivo.com/futbol/internacional/20261216/1004263966/oficial-brasil-anuncia-apoyo-infantino.html) — mundodeportivo.com
-- [La tensión con Brasil podría costar 4 . 000 millones de dólares - Diario Hoy En la noticia](https://diariohoy.net/politica/la-tension-con-brasil-podria-costar-4000-millones-de-dolares-291316) — diariohoy.net
-- [Histórico cambio en Brasil : entró en vigencia la ley que elimina la jornada laboral de seis días](https://www.perfil.com/internacional/brasil-elimino-la-jornada-laboral-de-seis-dias-que-cambia-con-el-esquema-5x2-de-42-horas-axlgR3P8sJVj) — perfil.com
-- [Familia Mestre exige  reparación y respeto por la memoria de Nancy  tras pedido de asesino Jaime Saade para salir 72 horas](https://www.elcolombiano.com/colombia/jaime-saade-la-familia-de-nancy-mestre-pide-justicia-y-verdad-LJ44900586) — elcolombiano.com
-- [Brasil inicia un acuerdo con Canadá](http://www.laarena.com.ar/el-mundo/brasil-inicia-un-acuerdo-con-canada-202612160250) — laarena.com.ar
-- [Río de Janeiro : cuánto pagarán los chilenos por la tasa turística](https://www.elmostrador.cl/revista-jengibre/viajes/2026/12/15/rio-de-janeiro-aprueba-tasa-turistica-cuanto-deberan-pagar-los-chilenos-que-viajen-a-brasil/) — elmostrador.cl
-- [Lula invitó a Cristina y Máximo Kirchner a su ceremonia de asunción](https://www.noticiasnet.com.ar/noticias/2026/12/15/239713-lula-invito-a-cristina-y-maximo-kirchner-a-su-ceremonia-de-asuncion) — noticiasnet.com.ar
-- [Del G7 al G20 : la rebelión de la geografía económica mundial](https://www.lapoliticaonline.com:443/sabino-vaca-narvaja/del-g7-al-g20-la-rebelion-de-la-geografia-economica-mundial/) — lapoliticaonline.com
-- [La FIFA ya vendió un millón de entradas para el Mundial femenino Brasil 2027](https://www.eldictamen.mx/la-fifa-ya-vendio-un-millon-de-entradas-para-el-mundial-femenino-brasil-2027/) — eldictamen.mx
-- [Boca superó a River en el ranking CONMEBOL y quedó entre los tres mejores de Sudamérica](https://www.ellitoral.com/deportes/bocajuniors-conmebol-palmeiras-riverplate-copasudamericana-flamengo-ranking-copalibertadores-estudiantesdelaplata-independiente-lanus-racing_0_lwPNOlBW4U.html) — ellitoral.com
+- [Un boxeador argentino atropelló y mató a un vendedor ambulante en Brasil](https://www.minutouno.com/mundo/un-boxeador-argentino-atropello-y-mato-un-vendedor-ambulante-brasil-n6359487) — minutouno.com
+- [Lula coloca a Neymar como el último  crack  de Brasil](https://emisorasunidas.com/deportes/2026/12/26/lula-coloca-a-neymar-como-el-ultimo-crack-de-brasil/) — emisorasunidas.com
+- [Lula elogió a Messi y dio su tajante opinión sobre quién es el último crack que salió de Brasil ... ](https://www.ole.com.ar/futbol-internacional/lula-elogio-messi-dio-tajante-opinion-ultimo-crack-salio-brasil_0_9uA3IUF2et.html) — ole.com.ar
+- [Brasil : Lula designó a Audo Faleiro como canciller para su nuevo mandato](https://www.cadena3.com/noticia/cadena-3-mundo/brasil-lula-designo-a-audo-faleiro-como-canciller-para-su-nuevo-mandato_625335) — cadena3.com
+- [Así es el tráiler oficial de Avenida Brasil 2 y confirmaron qué personajes regresan a la historia](https://caras.perfil.com/noticias/celebridades/trailer-oficial-avenida-brasil-2-personajes-regresan-historia.phtml) — caras.perfil.com
+- [  Neymar fue el último crack de Brasil , vamos a ver si Vini Jr . se convierte en uno de verdad : Lula](https://www.elheraldo.co/deportes/2026/12/26/neymar-fue-el-ultimo-crack-de-brasil-vamos-a-ver-si-vini-jr-se-convierte-en-uno-de-verdad-lula/) — elheraldo.co
+- [La futbolista Letícia Villar recuperó la libertad y volvió a Brasil tras 17 meses detenida en Rusia](https://www.ambito.com/deportes/la-futbolista-leticia-villar-recupero-la-libertad-y-volvio-brasil-17-meses-detenida-rusia-n6360120) — ambito.com
+- [River lo quería y ya firmó en otro club : « Se arregló hace un rato » ](https://elintransigente.com/2026/12/21/talleres-river-queria-ya-firmo-otro-club-arreglo-hace-rato/) — elintransigente.com
+- [Brasil , cuando la meta se cumple antes](https://www.elfinanciero.com.mx/opinion/david-colmenares-paramo/2026/12/28/brasil-cuando-la-meta-se-cumple-antes/) — elfinanciero.com.mx
+- [Lanzan una convocatoria para pymes alimenticias que quieran llegar al mercado internacional](http://www.0223.com.ar/nota/2026-12-22-13-45-0-lanzan-una-convocatoria-para-pymes-alimenticias-que-quieran-llegar-al-mercado-internacional) — 0223.com.ar
+- [Buscan a un camionero de Campo Grande desaparecido en Brasil desde el 22 de diciembre](https://misionescuatro.com/policiales/buscan-a-un-camionero-de-campo-grande-desaparecido-en-brasil-desde-el-22-de-diciembre/) — misionescuatro.com
+- [6 , 2 gramos de hachís y una condena de más de cinco años : el calvario de una estrella del fútbol playa en Rusia](https://www.marca.com/futbol/mas-futbol/2026/12/28/6-2-gramos-hachis-condena-cinco-anos-calvario-estrella-futbol-playa-rusia.html) — marca.com
+- [Cuándo se estrena Avenida Brasil 2 : se conoció el primer tráiler oficial](https://www.lanacion.com.ar/espectaculos/cuando-se-estrena-avenida-brasil-2-se-conocio-el-primer-trailer-oficial-nid27122026/) — lanacion.com.ar
+- [Bolivia propone a Perú y Brasil avanzar en el corredor bioceánico para conectar los océanos Atlántico y Pacífico](https://eju.tv/2026/12/bolivia-propone-a-peru-y-brasil-avanzar-en-el-corredor-bioceanico-para-conectar-los-oceanos-atlantico-y-pacifico/) — eju.tv
+- [Viajaron al exterior casi 10 millones de argentinos durante este año](https://www.contextotucuman.com/nota/432431/viajaron-al-exterior-casi-10-millones-de-argentinos-durante-este-ano.html) — contextotucuman.com
