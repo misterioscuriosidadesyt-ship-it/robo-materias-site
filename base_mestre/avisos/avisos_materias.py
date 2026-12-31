@@ -25,16 +25,16 @@ for f in FEEDS:
         print("feed com erro:", f, e)
 print(f"{len(novos)} novo(s)")
 linhas = []
-for link, titulo in novos[:30]:           # no máximo 30 por rodada (a Wayback limita)
+for link, titulo in novos[:6]:            # 6 por rodada, devagar (a Wayback limita quem salva sem conta)
     st = "erro"
     try:
         r = urllib.request.urlopen(urllib.request.Request("https://web.archive.org/save/" + link, headers=UA), timeout=120)
         st = f"ok {r.status}"
     except Exception as e:
         st = f"erro {str(e)[:60]}"
-    vistos[link] = time.strftime("%Y-%m-%d %H:%M")
+    if st.startswith("ok") or "404" in st: vistos[link] = time.strftime("%Y-%m-%d %H:%M")   # erro de limite: tenta de novo na próxima rodada
     linhas.append(f"- {time.strftime('%d/%m/%Y %H:%M')} | Wayback {st} | {titulo[:90]} | {link}")
-    print(linhas[-1]); time.sleep(8)
+    print(linhas[-1]); time.sleep(30)
 json.dump(vistos, open(VISTOS, "w"), ensure_ascii=False, indent=0)
 if linhas:
     if not os.path.exists(LOG): open(LOG, "w").write("# Avisos de matérias novas (Wayback Machine)\n\n")
