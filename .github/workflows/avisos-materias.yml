@@ -1,0 +1,19 @@
+name: Avisos de matérias novas (Wayback)
+# Repositório PÚBLICO: minutos grátis. Roda a cada 3 horas.
+on:
+  schedule: [{ cron: "17 */3 * * *" }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: avisos, cancel-in-progress: false }
+jobs:
+  avisos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 base_mestre/avisos/avisos_materias.py
+      - run: |
+          git config user.name "robo-avisos"; git config user.email "robo-avisos@users.noreply.github.com"
+          git add base_mestre/avisos; git diff --cached --quiet && exit 0
+          git commit -q -m "avisos: matérias novas guardadas na Wayback"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
