@@ -449,9 +449,11 @@ if __name__ == "__main__":
     print(json.dumps(f(*sys.argv[2:]), ensure_ascii=False, indent=1, default=str))
 
 
-def ver_pagina(url, n=1500):
-    """Diagnóstico: status e começo de uma página (usado para consertar fontes)."""
+def ver_pagina(url, n=1500, perto=""):
+    """Diagnóstico: status e começo de uma página (ou os trechos perto de uma palavra)."""
     try:
-        r = _get(url); return {"status": r.status_code, "inicio": r.text[:n]}
+        r = _get(url)
+        if perto: return {"status": r.status_code, "trechos": [r.text[max(0, m.start() - 200):m.start() + 300] for m in re.finditer(perto, r.text)][:6]}
+        return {"status": r.status_code, "inicio": r.text[:n]}
     except Exception as e:
         return {"erro": str(e)[:300]}
