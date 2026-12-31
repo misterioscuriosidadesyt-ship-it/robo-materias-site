@@ -447,3 +447,11 @@ def voz_edge(texto, nome="voz.mp3", voz="pt-BR-FranciscaNeural"):
 if __name__ == "__main__":
     f = globals()[sys.argv[1]]
     print(json.dumps(f(*sys.argv[2:]), ensure_ascii=False, indent=1, default=str))
+
+
+def ver_pagina(url, n=1500):
+    """Diagnóstico: status e começo de uma página (usado para consertar fontes)."""
+    try:
+        r = _get(url); return {"status": r.status_code, "inicio": r.text[:n]}
+    except Exception as e:
+        return {"erro": str(e)[:300]}
