@@ -38,14 +38,15 @@ def _datajud_chave():
     """A chave pública é divulgada pelo próprio CNJ e pode mudar: o robô lê a atual na página oficial."""
     for u in ("https://datajud-wiki.cnj.jus.br/api-publica/acesso", "https://datajud-wiki.cnj.jus.br/api-publica/acesso/"):
         try:
-            m = re.search(r"APIKey\s+([A-Za-z0-9+/=_-]{20,})", _get(u).text)
+            txt = re.sub(r"<[^>]+>", " ", _get(u).text)   # 31/12: tira as marcações do site antes de procurar
+            m = re.search(r"APIKey\s+([A-Za-z0-9+/=]{30,})", txt)
             if m: return m.group(1)
         except Exception as e:
             print("DataJud: não li a chave em", u, str(e)[:80])
     return DATAJUD_CHAVE_DIVULGADA
 
 
-DATAJUD_CHAVE_DIVULGADA = "cDZHYzlZa0JadVREZDJCendQbXY6SkJlTzNjLV9TRENyQk1RdnFKZGRQdw=="  # divulgada pelo CNJ na wiki pública; pode mudar
+DATAJUD_CHAVE_DIVULGADA = "TXpyMllLSUJIOW84aDU4bldtY2M6ZnQxaTN0WkxRcENaanQzWU9aRGw2dw=="  # divulgada pelo CNJ na wiki pública; pode mudar
 
 
 def datajud_teste(tribunal="trf3"):
