@@ -1,0 +1,22 @@
+# Avisos de matérias novas (Wayback Machine)
+
+- 31/12/2026 23:17 | Wayback ok 200 | Aposentado pode trabalhar de carteira assinada e continuar recebendo do INSS? Veja as regr | https://aloinss.com/aposentado-pode-trabalhar/
+- 31/12/2026 23:18 | Wayback erro <urlopen error [Errno 111] Connection refused> | Isenção imposto de renda aposentado 2027: ganha até R$ 5 mil? Veja o que muda no INSS | https://aloinss.com/isencao-imposto-de-renda-aposentado-2027/
+- 31/12/2026 23:18 | Wayback ok 200 | PIS não habilitado na Carteira de Trabalho Digital: veja o que significa e como resolver e | https://aloinss.com/pis-nao-habilitado/
+- 31/12/2026 23:19 | Wayback erro HTTP Error 404: NOT FOUND | Erro na Play Store não deixa baixar o Meu INSS ou o Caixa Tem? Veja o que é cada código | https://aloinss.com/erro-na-play-store/
+- 31/12/2026 23:20 | Wayback erro <urlopen error [Errno 111] Connection refused> | Empréstimo LOAS 2027: quanto dá para pegar, quem pode pedir e as regras antes de assinar | https://aloinss.com/emprestimo-consignado-bpc-loas-pode-ser-de-ate-r15-700/
+- 31/12/2026 23:20 | Wayback erro <urlopen error [Errno 111] Connection refused> | Códigos do Bolsa Família 2027: bloqueado, suspenso, cancelado e 96, o que cada aviso quer  | https://aloinss.com/codigos-do-bolsa-familia-2027/
+- 31/12/2026 23:21 | Wayback erro <urlopen error [Errno 111] Connection refused> | Juros do consignado do INSS: qual é o teto oficial agora e como não pagar nada a mais? | https://aloinss.com/juros-consignado-inss-teto/
+- 31/12/2026 23:21 | Wayback erro HTTP Error 520: UNKNOWN | Teto do INSS em 2027: qual será o novo valor máximo e quem ganha com o reajuste? | https://aloinss.com/teto-do-inss-2027/
+- 31/12/2026 23:22 | Wayback erro <urlopen error [Errno 111] Connection refused> | CNIS com PREM-EXT, PEXT ou IREM-INDPEND: o que significam essas siglas e como corrigir ant | https://aloinss.com/indicadores-cnis-prem-ext-pext-irem-indpend/
+- 31/12/2026 23:23 | Wayback erro <urlopen error [Errno 111] Connection refused> | Tarifa Social na conta de luz: como saber se a sua já tem o desconto e o que fazer se não  | https://aloinss.com/tarifa-social-na-conta-de-luz/
+- 31/12/2026 23:25 | Wayback erro HTTP Error 404: NOT FOUND | TikTok conta banida: veja o passo a passo simples para tentar recuperar o seu perfil | https://manualdoidoso.com.br/tiktok-conta-banida/
+- 31/12/2026 23:26 | Wayback erro <urlopen error [Errno 111] Connection refused> | WhatsApp: “Aguardando mensagem. Essa ação pode levar alguns instantes” — o que é e como re | https://manualdoidoso.com.br/whatsapp-aguardando-mensagem/
+- 31/12/2026 23:26 | Wayback ok 200 | Salário mínimo 2027: qual é o valor previsto e o que muda na sua aposentadoria e no BPC | https://manualdoidoso.com.br/salario-minimo-2027/
+- 31/12/2026 23:27 | Wayback erro <urlopen error [Errno 111] Connection refused> | Micro-ondas com erro E1: o que cada código quer dizer e quando chamar a assistência | https://manualdoidoso.com.br/micro-ondas-erro-e1/
+- 31/12/2026 23:27 | Wayback erro HTTP Error 520: UNKNOWN | Remédio genérico: por que é mais barato, o que quer dizer o “G” da caixa e quando dá para  | https://manualdoidoso.com.br/genericos-sao-tao-baratos/
+- 31/12/2026 23:28 | Wayback erro HTTP Error 404: NOT FOUND | “A situação da CNH não permite download”: o que é esse aviso e como resolver outros 6 erro | https://manualdoidoso.com.br/cnh-nao-permite-download/
+- 31/12/2026 23:28 | Wayback erro <urlopen error [Errno 111] Connection refused> | IPVA 2027 SP: calendário oficial, desconto de 3% e como pagar sem multa | https://manualdoidoso.com.br/ipva-2027-sp/
+- 31/12/2026 23:30 | Wayback erro <urlopen error [Errno 111] Connection refused> | Orçamento contas de janeiro: como organizar IPVA, IPTU e material escolar sem passar apert | https://manualdoidoso.com.br/orcamento-contas-de-janeiro/
+- 31/12/2026 23:32 | Wayback erro <urlopen error _ssl.c:1063: The handshake operation timed ou | Sessão expirada no Facebook: por que ele pede a senha de novo e como parar com isso | https://manualdoidoso.com.br/sessao-expirada-no-facebook/
+- 31/12/2026 23:34 | Wayback erro HTTP Error 404: NOT FOUND | Instagram “tente novamente mais tarde”: por que aparece e como voltar a usar | https://manualdoidoso.com.br/instagram-tente-novamente-mais-tarde/
