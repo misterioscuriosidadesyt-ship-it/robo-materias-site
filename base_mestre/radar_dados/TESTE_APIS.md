@@ -1,4 +1,4 @@
-# Teste das APIs grátis — 31/12/2026 20:43
+# Teste das APIs grátis — 31/12/2026 20:50
 
 | API | Resultado | Amostra |
 |---|---|---|
@@ -27,7 +27,7 @@
 | OSV | ✅ ok | 8 |
 | Stack Exchange | ✅ ok | [{"titulo": "How to concatenate two MP4 files using FFmpeg?", "link": "https://stackoverflow.com/questions/7333232/how-to-concatenate-two-mp4-files-using-ffmpeg |
 | Google Notícias RSS | ✅ ok | [{"titulo": "MPS e INSS realizam mais de 419 mil atendimentos em mutirões em 2026 - Governo Federal", "link": "https://news.google.com/rss/articles/CBMiqwFBVV95 |
-| Google Trends RSS | ✅ ok | [{"titulo": "weather tomorrow", "link": "https://trends.google.com/trending/rss?geo=BR", "data": "Thu, 31 Dec 2026 15:30:00 -0800", "extra": "1000+"}, {"titulo" |
+| Google Trends RSS | ✅ ok | [{"titulo": "cristian olivera", "link": "https://trends.google.com/trending/rss?geo=BR", "data": "Thu, 31 Dec 2026 15:40:00 -0800", "extra": "200+"}, {"titulo": |
 | RSS INSS (gov.br) | ✅ ok | [{"titulo": "MPS e INSS realizam mais de 419 mil atendimentos em mutirões em 2026 - Governo Federal", "link": "https://news.google.com/rss/articles/CBMiqwFBVV95 |
 | RSS Previdência | ✅ ok | [{"titulo": "Ministério da Previdência Social lança balanço da gestão 2023-2026 - Governo Federal", "link": "https://news.google.com/rss/articles/CBMixAFBVV95cU |
 | RSS MDS | ✅ ok | [{"titulo": "Governo Federal prorroga até junho de 2027 prazo para exigência de biometria em benefícios sociais - Rede do Esporte", "link": "https://news.google |
