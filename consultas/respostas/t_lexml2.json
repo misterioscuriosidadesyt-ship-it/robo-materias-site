@@ -1,0 +1,12 @@
+{
+ "ok": true,
+ "resultado": [],
+ "pedido": {
+  "funcao": "lexml",
+  "args": [
+   "lei 8742",
+   3
+  ]
+ },
+ "quando": "2026-12-31T23:36:28.563990Z"
+}
