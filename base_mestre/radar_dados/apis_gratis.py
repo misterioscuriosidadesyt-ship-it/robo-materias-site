@@ -458,3 +458,15 @@ def ver_pagina(url, n=1500, perto=""):
         return {"status": r.status_code, "inicio": r.text[:n]}
     except Exception as e:
         return {"erro": str(e)[:300]}
+
+
+def camara_projetos(termo, n=10):
+    """Projetos de lei na Câmara (grátis, sem chave) — substitui o LexML, que o Senado bloqueou com verificação anti-robô (31/12/2026).
+    Ex.: camara_projetos("BPC") ou camara_projetos("aposentado")."""
+    r = _get("https://dadosabertos.camara.leg.br/api/v2/proposicoes",
+             params={"keywords": termo, "ordem": "DESC", "ordenarPor": "id", "itens": n})
+    out = []
+    for p in r.json().get("dados", []):
+        out.append({"projeto": f"{p.get('siglaTipo')} {p.get('numero')}/{p.get('ano')}", "ementa": (p.get("ementa") or "")[:300],
+                    "link": f"https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao={p.get('id')}"})
+    return out
