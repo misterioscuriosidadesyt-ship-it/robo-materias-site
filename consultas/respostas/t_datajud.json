@@ -1,0 +1,14 @@
+{
+ "ok": true,
+ "resultado": {
+  "value": 10000,
+  "relation": "gte"
+ },
+ "pedido": {
+  "funcao": "datajud_teste",
+  "args": [
+   "trf3"
+  ]
+ },
+ "quando": "2026-12-31T23:59:04.833103Z"
+}
