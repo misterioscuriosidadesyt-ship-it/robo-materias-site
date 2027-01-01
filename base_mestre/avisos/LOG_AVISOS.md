@@ -26,3 +26,9 @@
 - 01/01/2027 07:03 | Wayback ok 200 | Juros do consignado do INSS: qual é o teto oficial agora e como não pagar nada a mais? | https://aloinss.com/juros-consignado-inss-teto/
 - 01/01/2027 07:03 | Wayback erro HTTP Error 520: UNKNOWN | Teto do INSS em 2027: qual será o novo valor máximo e quem ganha com o reajuste? | https://aloinss.com/teto-do-inss-2027/
 - 01/01/2027 07:04 | Wayback ok 200 | CNIS com PREM-EXT, PEXT ou IREM-INDPEND: o que significam essas siglas e como corrigir ant | https://aloinss.com/indicadores-cnis-prem-ext-pext-irem-indpend/
+- 01/01/2027 17:29 | Wayback erro HTTP Error 404: NOT FOUND | Aumento do INSS em janeiro: por que o pagamento dos dias 4 a 8 ainda vem com o valor antig | https://aloinss.com/aumento-do-inss-em-janeiro/
+- 01/01/2027 17:32 | Wayback erro <urlopen error timed out> | Idoso paga meia no cinema, show e teatro: como garantir seu desconto nas férias | https://aloinss.com/meia-entrada-idoso/
+- 01/01/2027 17:33 | Wayback ok 200 | Teto do INSS em 2027: qual será o novo valor máximo e quem ganha com o reajuste? | https://aloinss.com/teto-do-inss-2027/
+- 01/01/2027 17:35 | Wayback erro <urlopen error timed out> | Netflix não abre na TV: o que é o erro NW-2-5 e outros códigos, com passo a passo | https://manualdoidoso.com.br/erro-nw-2-5-netflix/
+- 01/01/2027 17:38 | Wayback erro <urlopen error _ssl.c:1063: The handshake operation timed ou | WhatsApp: “Aguardando mensagem. Essa ação pode levar alguns instantes” — o que é e como re | https://manualdoidoso.com.br/whatsapp-aguardando-mensagem/
+- 01/01/2027 17:39 | Wayback ok 200 | Micro-ondas com erro E1: o que cada código quer dizer e quando chamar a assistência | https://manualdoidoso.com.br/micro-ondas-erro-e1/
