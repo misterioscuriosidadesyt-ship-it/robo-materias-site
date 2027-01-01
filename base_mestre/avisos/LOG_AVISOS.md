@@ -20,3 +20,9 @@
 - 31/12/2026 23:30 | Wayback erro <urlopen error [Errno 111] Connection refused> | Orçamento contas de janeiro: como organizar IPVA, IPTU e material escolar sem passar apert | https://manualdoidoso.com.br/orcamento-contas-de-janeiro/
 - 31/12/2026 23:32 | Wayback erro <urlopen error _ssl.c:1063: The handshake operation timed ou | Sessão expirada no Facebook: por que ele pede a senha de novo e como parar com isso | https://manualdoidoso.com.br/sessao-expirada-no-facebook/
 - 31/12/2026 23:34 | Wayback erro HTTP Error 404: NOT FOUND | Instagram “tente novamente mais tarde”: por que aparece e como voltar a usar | https://manualdoidoso.com.br/instagram-tente-novamente-mais-tarde/
+- 01/01/2027 07:00 | Wayback erro HTTP Error 404: NOT FOUND | Isenção imposto de renda aposentado 2027: ganha até R$ 5 mil? Veja o que muda no INSS | https://aloinss.com/isencao-imposto-de-renda-aposentado-2027/
+- 01/01/2027 07:01 | Wayback ok 200 | Empréstimo LOAS 2027: quanto dá para pegar, quem pode pedir e as regras antes de assinar | https://aloinss.com/emprestimo-consignado-bpc-loas-pode-ser-de-ate-r15-700/
+- 01/01/2027 07:02 | Wayback ok 200 | Códigos do Bolsa Família 2027: bloqueado, suspenso, cancelado e 96, o que cada aviso quer  | https://aloinss.com/codigos-do-bolsa-familia-2027/
+- 01/01/2027 07:03 | Wayback ok 200 | Juros do consignado do INSS: qual é o teto oficial agora e como não pagar nada a mais? | https://aloinss.com/juros-consignado-inss-teto/
+- 01/01/2027 07:03 | Wayback erro HTTP Error 520: UNKNOWN | Teto do INSS em 2027: qual será o novo valor máximo e quem ganha com o reajuste? | https://aloinss.com/teto-do-inss-2027/
+- 01/01/2027 07:04 | Wayback ok 200 | CNIS com PREM-EXT, PEXT ou IREM-INDPEND: o que significam essas siglas e como corrigir ant | https://aloinss.com/indicadores-cnis-prem-ext-pext-irem-indpend/
