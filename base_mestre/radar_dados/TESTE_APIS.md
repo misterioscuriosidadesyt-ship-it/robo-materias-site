@@ -1,4 +1,4 @@
-# Teste das APIs grátis — 31/12/2026 20:59
+# Teste das APIs grátis — 31/12/2026 21:10
 
 | API | Resultado | Amostra |
 |---|---|---|
@@ -6,18 +6,18 @@
 | DataJud | ✅ ok | {"value": 10000, "relation": "gte"} |
 | IBGE | ✅ ok | {"codigo": 4104204, "nome": "Campo Largo", "uf": "PR", "populacao": ["2026", 146002]} |
 | Nominatim | ✅ ok | {"lat": -23.3190348, "lon": -46.5876377, "nome": "Mairiporã, São Paulo, Região Sudeste, Brasil"} |
-| OpenStreetMap (Overpass) | ❌ falhou | Overpass indisponível |
+| OpenStreetMap (Overpass) | ✅ ok | [{"nome": "CRAS Vila Réggio", "endereco": "", "lat": -22.8655455, "lon": -47.1552339}] |
 | BrasilAPI CEP | ✅ ok | {"cep": "01001000", "state": "SP", "city": "São Paulo", "neighborhood": "Sé", "street": "Praça da Sé", "service": "open-cep", "ibge": {"city": "3550308", "state |
 | ViaCEP | ✅ ok | "Praça da Sé" |
 | BrasilAPI feriados | ✅ ok | 14 |
 | PTAX dólar | ✅ ok | {"data": "31/12/2026", "compra": 5.6762, "venda": 5.6768} |
 | Frankfurter | ✅ ok | {"amount": 1.0, "base": "EUR", "date": "2026-12-31", "rates": {"BRL": 6.0522}} |
-| Ipeadata | ❌ falhou | HTTPConnectionPool(host='www.ipeadata.gov.br', port=80): Max retries exceeded with url: /api/odata4/ValoresSerie(SERCODIGO='PRECOS12_IPCA12') (Caused by Connect |
+| Ipeadata | ✅ ok | [["2026-10-01", 7706.59], ["2026-11-01", 7734.33]] |
 | Banco Mundial | ✅ ok | [["2024", 76.023, "Brazil"], ["2023", 75.848, "Brazil"]] |
 | OCDE (lista de temas) | ✅ ok | [["OECD.DAF.CM,DSD_FP@DF_BC,1.0", "Benefit payments and contributions to asset-backed pensions"], ["OECD.DAF.CM,DSD_FP@DF_FPS,1.0", "Asset-backed pensions - mai |
 | OMS | ✅ ok | [[2023, "SEX_MLE", 72.8], [2023, "SEX_FMLE", 79.0]] |
 | Wikipédia | ✅ ok | "Instituto Nacional do Seguro Social" |
-| GDELT | ✅ ok | [{"titulo": "Neymar eyes 2030 World Cup return – Ex - Brazil international", "site": "punchng.com", "data": "20261231T181500Z", "link": "https://punchng.com/ney |
+| GDELT | ❌ falhou | 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=Brazil+sourcelang%3Aenglish&mode=artlist&maxrecords=3&format=json |
 | Crossref | ✅ ok | [{"titulo": "Volitional control of walking in aging", "ano": 2022, "doi": "10.18632/aging.203986"}] |
 | PubMed | ✅ ok | [{"titulo": "Device-based Peak Cadence Metrics Capture Real-world Walking Dysfunction in Older Adults with Multiple Sclerosis.", "ano": "2026", "link": "https:/ |
 | Europe PMC | ✅ ok | [{"titulo": "Impact of built environment on elderly walking in community life circles: age-friendly perspective, Wuchang District, Wuhan.", "ano": "2026", "aber |
@@ -27,7 +27,7 @@
 | OSV | ✅ ok | 8 |
 | Stack Exchange | ✅ ok | [{"titulo": "How to concatenate two MP4 files using FFmpeg?", "link": "https://stackoverflow.com/questions/7333232/how-to-concatenate-two-mp4-files-using-ffmpeg |
 | Google Notícias RSS | ✅ ok | [{"titulo": "MPS e INSS realizam mais de 419 mil atendimentos em mutirões em 2026 - Governo Federal", "link": "https://news.google.com/rss/articles/CBMiqwFBVV95 |
-| Google Trends RSS | ✅ ok | [{"titulo": "clima para amanhã", "link": "https://trends.google.com/trending/rss?geo=BR", "data": "Thu, 31 Dec 2026 15:40:00 -0800", "extra": "200000+"}, {"titu |
+| Google Trends RSS | ✅ ok | [{"titulo": "sacramento kings", "link": "https://trends.google.com/trending/rss?geo=BR", "data": "Thu, 31 Dec 2026 15:50:00 -0800", "extra": "100+"}, {"titulo": |
 | RSS INSS (gov.br) | ✅ ok | [{"titulo": "MPS e INSS realizam mais de 419 mil atendimentos em mutirões em 2026 - Governo Federal", "link": "https://news.google.com/rss/articles/CBMiqwFBVV95 |
 | RSS Previdência | ✅ ok | [{"titulo": "Ministério da Previdência Social lança balanço da gestão 2023-2026 - Governo Federal", "link": "https://news.google.com/rss/articles/CBMixAFBVV95cU |
 | RSS MDS | ✅ ok | [{"titulo": "Governo Federal prorroga até junho de 2027 prazo para exigência de biometria em benefícios sociais - Rede do Esporte", "link": "https://news.google |
@@ -43,10 +43,10 @@
 | Art Institute | ✅ ok | [{"titulo": "Village Among the Trees", "data": "c. 1560", "imagem": "https://www.artic.edu/iiif/2/1e452e34-3a2b-0dca-35c3-c7236c612985/full/1686,/0/default.jpg" |
 | Biblioteca do Congresso | ✅ ok | [{"titulo": "The United States and Brazil: Expanding Frontiers, Comparing Cultures", "data": null, "imagem": "https://www.loc.gov/static/collections/united-stat |
 | Wikidata | ✅ ok | [{"id": "Q313211", "nome": "Alberto Santos-Dumont", "descricao": "French-Brazilian aviation pioneer (1873-1932)"}] |
-| Gutendex | ❌ falhou | HTTPSConnectionPool(host='gutendex.com', port=443): Read timed out. (read timeout=60) |
+| Gutendex | ✅ ok | [{"titulo": "Dom Casmurro", "autor": "Machado de Assis", "texto": "https://www.gutenberg.org/ebooks/55752.txt.utf-8"}] |
 | Nager feriados | ✅ ok | 17 |
 | QR Code | ✅ ok | "/home/runner/work/robo-materias-site/robo-materias-site/consultas/arquivos/teste_qr.png" |
-| MyMemory tradução | ❌ falhou | 429 Client Error: Too Many Requests for url: https://api.mymemory.translated.net/get?q=Aposentados+recebem+o+13%C2%BA+sal%C3%A1rio+em+dezembro&langpair=pt%7Cen& |
+| MyMemory tradução | ✅ ok | "Retirees receive their 13th-month bonus in December" |
 | Dicionário inglês | ✅ ok | [{"palavra": "pension", "fonetica": "/ˈpɛnʃ(ə)n/", "sentido": "An annuity paid regularly as benefit due to a retired employee, serviceman etc. in consideration  |
 | ccMixter músicas | ✅ ok | [{"titulo": "I dunno", "artista": "grapes", "licenca": "http://creativecommons.org/licenses/by/3.0/", "comercial_ok": true, "mp3": "https://ccmixter.org/content |
 | Pollinations imagem | ✅ ok | "/home/runner/work/robo-materias-site/robo-materias-site/consultas/arquivos/teste_pollinations.jpg" |
