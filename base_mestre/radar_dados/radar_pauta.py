@@ -23,6 +23,8 @@ bloco("Notícias oficiais — MDS (BPC, Bolsa Família)", lambda: A.noticias_ofi
 bloco("Agência Brasil — últimas", lambda: A.noticias_oficiais("Agência Brasil", 10))
 for t in TERMOS:
     bloco(f"Google Notícias (24 h) — {t}", lambda t=t: A.google_noticias(t, 6))
+for t in ("BPC", "aposentado", "INSS", "consignado"):   # 31/12/2026: projetos novos na Câmara (grátis, sem chave)
+    bloco(f"Câmara — projetos novos sobre {t}", lambda t=t: [{"titulo": f"{p['projeto']} — {p['ementa'][:160]}", "link": p["link"]} for p in A.camara_projetos(t, 5)])
 bloco("Google Trends — o que o Brasil busca agora", lambda: A.google_trends("BR", 20))
 md.append("\n## Wikipédia — mais lidos ontem (curiosidades)")
 try: md.extend(f"- {a} ({v:,} leituras)".replace(",", ".") for a, v in A.wikipedia_mais_lidos("pt", 15))

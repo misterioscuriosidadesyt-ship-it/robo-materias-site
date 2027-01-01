@@ -2,7 +2,7 @@
 import os, sys, json, time, datetime, traceback
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import apis_gratis as A
-TESTES = [("LexML", lambda: A.lexml("15.497", 3)), ("DataJud", lambda: A.datajud_teste()),
+TESTES = [("Câmara (no lugar do LexML)", lambda: A.camara_projetos("BPC", 3)), ("DataJud", lambda: A.datajud_teste()),
           ("IBGE", lambda: A.ibge_municipio("Campo Largo", "PR")), ("Nominatim", lambda: A.nominatim("Mairiporã, SP")),
           ("OpenStreetMap (Overpass)", lambda: A.overpass_inss("Campinas")[:3]), ("BrasilAPI CEP", lambda: A.cep("01001000")),
           ("ViaCEP", lambda: A.viacep("01001000").get("logradouro")), ("BrasilAPI feriados", lambda: len(A.feriados())),
