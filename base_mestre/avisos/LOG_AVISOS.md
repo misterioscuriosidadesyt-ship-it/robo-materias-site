@@ -32,3 +32,9 @@
 - 01/01/2027 17:35 | Wayback erro <urlopen error timed out> | Netflix não abre na TV: o que é o erro NW-2-5 e outros códigos, com passo a passo | https://manualdoidoso.com.br/erro-nw-2-5-netflix/
 - 01/01/2027 17:38 | Wayback erro <urlopen error _ssl.c:1063: The handshake operation timed ou | WhatsApp: “Aguardando mensagem. Essa ação pode levar alguns instantes” — o que é e como re | https://manualdoidoso.com.br/whatsapp-aguardando-mensagem/
 - 01/01/2027 17:39 | Wayback ok 200 | Micro-ondas com erro E1: o que cada código quer dizer e quando chamar a assistência | https://manualdoidoso.com.br/micro-ondas-erro-e1/
+- 02/01/2027 06:30 | Wayback ok 200 | Idoso paga meia no cinema, show e teatro: como garantir seu desconto nas férias | https://aloinss.com/meia-entrada-idoso/
+- 02/01/2027 06:31 | Wayback erro <urlopen error [Errno 111] Connection refused> | Netflix não abre na TV: o que é o erro NW-2-5 e outros códigos, com passo a passo | https://manualdoidoso.com.br/erro-nw-2-5-netflix/
+- 02/01/2027 06:32 | Wayback ok 200 | WhatsApp: “Aguardando mensagem. Essa ação pode levar alguns instantes” — o que é e como re | https://manualdoidoso.com.br/whatsapp-aguardando-mensagem/
+- 02/01/2027 06:33 | Wayback erro <urlopen error [Errno 111] Connection refused> | Remédio genérico: por que é mais barato, o que quer dizer o “G” da caixa e quando dá para  | https://manualdoidoso.com.br/genericos-sao-tao-baratos/
+- 02/01/2027 06:34 | Wayback erro <urlopen error [Errno 111] Connection refused> | IPVA 2027 SP: calendário oficial, desconto de 3% e como pagar sem multa | https://manualdoidoso.com.br/ipva-2027-sp/
+- 02/01/2027 06:36 | Wayback erro <urlopen error _ssl.c:1063: The handshake operation timed ou | Orçamento contas de janeiro: como organizar IPVA, IPTU e material escolar sem passar apert | https://manualdoidoso.com.br/orcamento-contas-de-janeiro/
